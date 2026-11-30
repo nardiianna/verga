@@ -305,6 +305,7 @@ table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
 .ritem .p s{display:block;font-weight:500;color:var(--faint);font-size:12px}
 .rip-flt{display:flex;flex-wrap:wrap;gap:12px}
 .cform input.in:not([type=email]):not([type=number]):not(#lk-q),.cform textarea.ta{text-transform:uppercase}
+.cform select.sel,.cform .chip,.cform .seg button,.cform .picked b,.cform .naz-drop button{text-transform:uppercase}
 .cform input.in::placeholder,.cform textarea::placeholder{text-transform:none}
 .naz-f{position:relative}
 .naz-drop{position:absolute;left:0;right:0;top:100%;z-index:30;display:flex;flex-direction:column;background:var(--surface);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.14);overflow:hidden;margin-top:4px}
@@ -1268,7 +1269,7 @@ function clientForm(c){
   const n = S.nc; const b = c ? c.birth || {} : {};
   const brands = n.brands, ints = n.interests, bl = c?.billing || {}, ms = c?.misure || {};
   const inp = (id, label, val, extra = '') => `<label class="field"><span>${label}</span><input class="in" id="${id}" value="${esc(val)}" ${extra}></label>`;
-  return `<div class="cform">
+  return upOpts(`<div class="cform">
   <div class="fsec"><h3>${ic('users')}Dati anagrafici</h3>
     <div class="fgrid">
       <label class="field"><span>Tipologia</span><select class="sel" id="f-tipo">${opts(TIPI, c?.tipo || 'Prospect')}</select></label>
@@ -1342,8 +1343,10 @@ function clientForm(c){
     <label class="check"><input type="checkbox" id="f-priv" ${c?.privacy ? 'checked' : ''}> Il cliente ha dato il consenso all'informativa privacy</label>
     <p class="faint" style="margin:0;font-size:12px">${c?.privacy ? `Consenso registrato: ${privTxt(c.privacy)}.` : 'Se spunti tu la casella, il consenso viene registrato con data, ora e il tuo nome. Se lo firma il cliente sul tablet, risulta dato dal cliente.'}</p>
     ${c?.privacy?.firma ? `<div class="field"><span>Firma del cliente</span>${sigImg(c.privacy.firma)}</div>` : ''}
-  </div></div>`;
+  </div></div>`);
 }
+/* scheda anagrafica: anche le voci dei menu a tendina in maiuscolo (Safari ignora text-transform sulle option) */
+const upOpts = h => h.replace(/(<option[^>]*>)([^<]*)(<\/option>)/g, (m, a, t, z) => (/\svalue=/.test(a) ? a : a.replace('<option', `<option value="${t}"`)) + t.replace(/&[^;]+;|[^&]+/g, x => x[0] === '&' ? x : x.toUpperCase()) + z);
 /* nazione: si scrive e si sceglie dall'elenco (con "IT" esce solo ITALIA) */
 const nazField = (attr, val) => `<label class="field naz-f"><span>Nazione</span><input class="in" ${attr} value="${esc((val || '').toUpperCase())}" autocomplete="off" placeholder="Es. ITALIA"></label>`;
 function linkSection(c){
