@@ -1102,7 +1102,7 @@ function vCliente(){
   if (S.tab === 'pda') body = `<section class="card"><div class="card-h">${ic('heart')}<h2>Manifestazioni di interesse</h2><span class="faint" style="font-size:12px">Registrate sul CRM</span><span class="sp"></span><button class="btn btn-sm" data-act="pda-new" data-id="${c.id}">${ic('plus')}Nuova</button></div><div>${cp.length ? cp.map(pdaCard).join('') : '<div class="empty">Nessuna manifestazione di interesse.</div>'}</div></section>`;
   if (S.tab === 'passaggi') { const fe = evs.filter(e => !S.cev || e.operator === S.cev); body = `<section class="card"><div class="card-h"><h2>Storico passaggi e contatti</h2><span class="sp"></span><select class="sel" style="width:auto;height:36px" data-cev aria-label="Filtra per venditore">${opts([...new Set(evs.map(e => e.operator))], S.cev, 'Tutti i venditori')}</select><button class="btn btn-sm" data-act="evento" data-id="${c.id}">${ic('plus')}Aggiungi con nota</button></div><div class="timeline">${fe.length ? fe.map(tlRow).join('') : '<div class="empty">Nessun passaggio registrato.</div>'}</div></section>`; }
   if (S.tab === 'comunicazione') body = commCard(c);
-  if (S.tab === 'acquisti') body = hidePurch(c.id) ? `<section class="card"><div class="card-h">${ic('bag')}<h2>Acquisti</h2></div>${lockedPurch}</section>` : `<section class="card tbl-wrap"><div class="card-h">${ic('bag')}<h2>Acquisti</h2><span class="faint" style="font-size:12px">Documenti letti in tempo reale dal gestionale</span><span class="sp"></span>${ps.some(p => p.sconto) ? `<span class="muted num">Sconto medio ${pctTxt(ps.reduce((a, p) => a + (p.sconto || 0), 0), ps.reduce((a, p) => a + (p.listino || p.price), 0))} ·</span>` : ''}<span class="muted num">Totale ${eur(spent(c.id))}</span></div>${ps.length ? purchTable(ps) : '<div class="empty">Nessun acquisto registrato.</div>'}</section>`;
+  if (S.tab === 'acquisti') body = hidePurch(c.id) ? `<section class="card"><div class="card-h">${ic('bag')}<h2>Acquisti</h2></div>${lockedPurch}</section>` : `<section class="card tbl-wrap"><div class="card-h">${ic('bag')}<h2>Acquisti</h2><span class="faint" style="font-size:12px">Documenti letti in tempo reale dal gestionale</span><span class="sp"></span>${ps.some(p => p.sconto) ? `<span class="muted num">Sconto medio ${purchPct(ps)} ·</span>` : ''}<span class="muted num">Totale ${eur(spent(c.id))}</span></div>${ps.length ? purchTable(ps) : '<div class="empty">Nessun acquisto registrato.</div>'}</section>`;
   if (S.tab === 'riparazioni') body = ripPlaceholderCliente(c);
   const sl = sleeping(c.id);
   return `
@@ -1151,7 +1151,7 @@ function cPanoramica(c, cp, ps){
   const open = cp.filter(p => ['aperta','preordine','assegnata'].includes(p.stato));
   const sc = ps.reduce((a, p) => a + (p.sconto || 0), 0), lis = ps.reduce((a, p) => a + (p.listino || p.price), 0);
   const acq = hidePurch(c.id) ? `<section class="card"><div class="card-h">${ic('bag')}<h2>Ultimi acquisti</h2></div>${lockedPurch}</section>` : `<section class="card tbl-wrap">
-        <div class="card-h">${ic('bag')}<h2>Ultimi acquisti</h2><span class="sp"></span>${ps.length ? `<span class="muted num" style="font-size:13px">Totale ${eur(spent(c.id))}${sc ? ` · sconto medio ${pctTxt(sc, lis)}` : ''}</span>` : ''}${ps.length > 3 ? `<button class="link" data-act="tab" data-v="acquisti">Tutti</button>` : ''}</div>
+        <div class="card-h">${ic('bag')}<h2>Ultimi acquisti</h2><span class="sp"></span>${ps.length ? `<span class="muted num" style="font-size:13px">Totale ${eur(spent(c.id))}${sc ? ` · sconto medio ${purchPct(ps)}` : ''}</span>` : ''}${ps.length > 3 ? `<button class="link" data-act="tab" data-v="acquisti">Tutti</button>` : ''}</div>
         ${ps.length ? purchTable(ps.slice(0,3), true) : '<div class="empty">Nessun acquisto registrato.</div>'}
       </section>`;
   return `<div class="grid2">
@@ -1444,6 +1444,9 @@ function vProdotto(){
 /* sconto per riga, a valore lordo (IVA inclusa) */
 const scOf = id => Math.min(P(id).price, Math.max(0, parseFloat(String(S.cart.sc[id] || '').replace(',', '.')) || 0));
 const pctTxt = (sc, list) => (sc / list * 100).toLocaleString('it-IT', {maximumFractionDigits:1}) + '%';
+/* sconto medio = media semplice delle percentuali (ogni acquisto/ordine conta uguale, anche quelli senza sconto) */
+const avgPct = xs => xs.length ? (xs.reduce((a, [sc, lis]) => a + (sc || 0) / lis * 100, 0) / xs.length).toLocaleString('it-IT', {maximumFractionDigits:1}) + '%' : '0%';
+const purchPct = ps => avgPct(ps.map(p => [p.sconto, p.listino || p.price]));
 /* aliquota IVA ordinaria per nazione: di default Italia 22%, si cambia per i clienti esteri */
 const IVA = [['Italia',22],['Austria',20],['Belgio',21],['Francia',20],['Germania',19],['Grecia',24],['Irlanda',23],['Lussemburgo',17],['Paesi Bassi',21],['Portogallo',23],['Spagna',21],['Svizzera',8.1]];
 const ivaOf = n => (IVA.find(x => x[0] === n) || IVA[0])[1];
@@ -1503,7 +1506,7 @@ function vOrdini(){
   <div class="kpis">
     <div class="kpi"><span class="label">Ordini</span><b class="num">${list.length}</b><span class="muted">con i filtri attuali</span></div>
     <div class="kpi"><span class="label">Venduto</span><b class="num">${eur(tot)}</b><span class="muted">IVA inclusa</span></div>
-    <div class="kpi"><span class="label">Sconti</span><b class="num">${eur(sc)}</b><span class="muted">${sc ? 'medio ' + pctTxt(sc, lis) : 'nessuno sconto'}</span></div>
+    <div class="kpi"><span class="label">Sconti</span><b class="num">${eur(sc)}</b><span class="muted">${sc ? 'medio ' + avgPct(list.map(o => [o.sc, o.lis])) : 'nessuno sconto'}</span></div>
     <div class="kpi ${list.some(o => o.acc !== null && o.acc < o.tot) ? 'alert' : ''}"><span class="label">Da saldare</span><b class="num">${list.filter(o => o.acc !== null && o.acc < o.tot).length}</b><span class="muted">ordini con acconto</span></div>
   </div>
   <div class="card card-b" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
