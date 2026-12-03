@@ -1888,8 +1888,8 @@ function vRipNew(){
     <div class="fsec"><h3>${ic('watch')}Oggetto</h3>
       <div class="fgrid">
         <label class="field"><span>Tipo</span><select class="sel" data-rn="obj.tipo">${opts(['Orologio','Orologio da tavolo','Gioiello','Altro'], n.obj.tipo)}</select></label>
-        <label class="field"><span>Marca <em>*</em></span><select class="sel" data-rn="obj.marca">${opts([...BRANDS.filter(b => !['Rolex CPO','Verga Pre-Owned'].includes(b)), 'Altra marca'], n.obj.marca, 'Seleziona')}</select></label>
-        ${n.obj.marca === 'Altra marca' ? inp('altraMarca','Quale marca? <em>*</em>','placeholder="Scrivi il marchio"') : ''}
+        ${n.tipo === 'CPO' ? `<label class="field"><span>Marca <em>*</em></span><select class="sel" disabled><option>Rolex</option></select><small class="faint" style="font-size:12px">CPO: solo orologi Rolex</small></label>` : `<label class="field"><span>Marca <em>*</em></span><select class="sel" data-rn="obj.marca">${opts([...BRANDS.filter(b => !['Rolex CPO','Verga Pre-Owned'].includes(b)), 'Altra marca'], n.obj.marca, 'Seleziona')}</select></label>`}
+        ${n.tipo !== 'CPO' && n.obj.marca === 'Altra marca' ? inp('altraMarca','Quale marca? <em>*</em>','placeholder="Scrivi il marchio"') : ''}
         ${inp('modello','Modello <em>*</em>','placeholder="Es. Submariner"')}
         ${inp('ref','Referenza','class="in mono" placeholder="Es. 124060"')}
         ${inp('materiale','Materiale','placeholder="Es. acciaio, oro giallo"')}
@@ -2463,7 +2463,7 @@ function act(el, ev){
     /* riparazioni */
     case 'rf-chip': S.rf.chip = v; render(); break;
     case 'rip-for': S.rn = blankRn(id); go('rip-new', null, {keepRn:true}); break;
-    case 'rn-tipo': S.rn.tipo = v; if (v === 'Cambio pila') S.rn.motivo = 'Cambio pila'; if (v === 'CPO') S.rn.motivo = 'Valutazione CPO'; if (v === 'Quotazione') S.rn.motivo = 'Quotazione'; if (v === 'Garanzia') S.rn.garanzia = true; keepY(render); break;
+    case 'rn-tipo': S.rn.tipo = v; if (v === 'Cambio pila') S.rn.motivo = 'Cambio pila'; if (v === 'CPO') { S.rn.motivo = 'Valutazione CPO'; S.rn.obj.marca = 'Rolex'; } if (v === 'Quotazione') S.rn.motivo = 'Quotazione'; if (v === 'Garanzia') S.rn.garanzia = true; keepY(render); break;
     case 'rn-pick': S.rn.clientId = id; keepY(render); break;
     case 'rn-unpick': S.rn.clientId = null; keepY(render); break;
     case 'rn-motivo': S.rn.motivo = v; keepY(render); break;
@@ -2473,6 +2473,7 @@ function act(el, ev){
     case 'rn-save': {
       const n = S.rn, cv = n.tipo === 'Conto vendita';
       if (!cv && !n.clientId) { toast('Seleziona il cliente'); break; }
+      if (n.tipo === 'CPO') n.obj.marca = 'Rolex';
       if (!n.obj.marca || !n.obj.modello.trim()) { toast('Indica marca e modello dell\'oggetto'); break; }
       if (n.obj.marca === 'Altra marca' && !n.obj.altraMarca.trim()) { toast('Scrivi quale marca'); break; }
       const pre = n.tipo === 'CPO' ? 'CPO' : cv ? 'VV' : 'B', num = String(++ripSeq).padStart(4, '0');
