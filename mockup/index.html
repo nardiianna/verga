@@ -1888,7 +1888,7 @@ function vRipNew(){
     <div class="fsec"><h3>${ic('watch')}Oggetto</h3>
       <div class="fgrid">
         <label class="field"><span>Tipo</span><select class="sel" data-rn="obj.tipo">${opts(['Orologio','Orologio da tavolo','Gioiello','Altro'], n.obj.tipo)}</select></label>
-        ${n.tipo === 'CPO' ? `<label class="field"><span>Marca <em>*</em></span><select class="sel" disabled><option>Rolex</option></select><small class="faint" style="font-size:12px">CPO: solo orologi Rolex</small></label>` : `<label class="field"><span>Marca <em>*</em></span><select class="sel" data-rn="obj.marca">${opts([...BRANDS.filter(b => !['Rolex CPO','Verga Pre-Owned'].includes(b)), 'Altra marca'], n.obj.marca, 'Seleziona')}</select></label>`}
+        ${n.tipo === 'CPO' ? `<label class="field"><span>Marca <em>*</em></span><input class="in" value="Rolex" readonly tabindex="-1" style="color:var(--muted);cursor:default"><small class="faint" style="font-size:12px">CPO: solo orologi Rolex</small></label>` : `<label class="field"><span>Marca <em>*</em></span><select class="sel" data-rn="obj.marca">${opts([...BRANDS.filter(b => !['Rolex CPO','Verga Pre-Owned'].includes(b)), 'Altra marca'], n.obj.marca, 'Seleziona')}</select></label>`}
         ${n.tipo !== 'CPO' && n.obj.marca === 'Altra marca' ? inp('altraMarca','Quale marca? <em>*</em>','placeholder="Scrivi il marchio"') : ''}
         ${inp('modello','Modello <em>*</em>','placeholder="Es. Submariner"')}
         ${inp('ref','Referenza','class="in mono" placeholder="Es. 124060"')}
