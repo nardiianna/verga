@@ -447,6 +447,7 @@ table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
   .pad{grid-template-columns:repeat(3,64px)}
 }
 /* riparazioni */
+.sig-line{display:flex;justify-content:space-between;gap:20px;margin-top:34px;font-size:12px;color:var(--muted)}.sig-line span:last-child{min-width:220px;border-top:1px solid currentColor;padding-top:6px;text-align:center}
 .dotl{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
 .mini-steps{display:flex;gap:3px;margin-top:6px}
 .mini-steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}
@@ -847,7 +848,7 @@ const NOTES = {
   cassa:{from:['La cassa crea un Ordine su TSC, che parte verso il gestionale (TSE) tramite eCube senza conferma di ritorno.','La fattura si chiede da qui: il gestionale la emette e restituisce subito il PDF da stampare. L\'operatore non apre mai il gestionale.','Intestazione: alla persona (scontrino) o a una delle sue aziende (fattura); la prima azienda in anagrafica è la principale.','Sconto per ogni prodotto, a valore lordo (IVA inclusa): la percentuale si calcola da sola, finisce sulla riga del documento e nello storico acquisti del cliente.','IVA: di default 22% (Italia), si cambia dal menu a tendina in base alla nazione del cliente.','Il primo ordine trasforma il Prospect in Cliente.','Pagamento a saldo o con acconto; documento commerciale (scontrino non fiscale) o fattura emessi dal gestionale e restituiti in PDF.','Lo scontrino fiscale resta sul registratore telematico: Cassa in Cloud non serve (documento di analisi).'],open:['Regole aziendali per acconti e saldi (importo minimo, metodi ammessi).','Cosa fa l\'operatore se la fattura non arriva in tempo (timeout)?','Mostrare lo stato "inviato / confermato" dell\'ordine?']},
   passaggi:{from:['Registro di visite, chiamate e mail, con motivo.','Ogni evento salva operatore, cliente, tipo e data: da qui si ricavano ultima visita e clienti dormienti.','Il follow-up dopo la visita può far partire una mail automatica.'],open:['Eventi del brand (serate, mostre) vanno gestiti qui o a parte?']},
   pda:{from:['Stati della PDA: Manifestazione, Preordine, Associata, Ordine, Annullata (configurabili).','Associare e dissociare un prodotto: solo direttore vendite e titolare. Trasformare in ordine: qualsiasi venditore.','Notifica a chi ha creato la PDA quando il prodotto viene associato.','PDA visibili in tutte le boutique: un interesse nato in multimarca può essere soddisfatto dalla boutique Rolex.','Alla creazione parte la mail di presa in carico.','Prodotti disponibili: per ogni pezzo libero si vede chi lo aspetta e si associa da lì.','Per ogni manifestazione: evento particolare legato all\'acquisto e venditore incaricato.','Se il cliente rinuncia la PDA resta nello storico come Annullata e il pezzo torna disponibile.'],open:['Verga manda gli screen delle manifestazioni attuali per allineare la pagina di dettaglio.','Il ramo Preordine va validato con Verga.','Quali campi della PDA passano al gestionale quando diventa ordine?','Circa 1.000 manifestazioni attive da migrare.']},
-  riparazioni:{from:['Documento di analisi (bozza 02): i venditori aprono le pratiche, ne seguono lo stato e riconsegnano l\'orologio; avanzamento del workflow, assegnazioni e aggiornamento degli stati sono del backoffice.','Il venditore vede 5 fasi semplificate: Accettazione, Valutazione, Attesa cliente, Lavorazione, Riconsegna (variano per tipo: es. CPO finisce "In vendita").','Il bottone "Vista amministrazione" mostra cosa vedrà il backoffice: workflow completo, responsabile, tecnico, posizione, filtri dedicati.','Monitoraggio al posto dell\'Excel "DB RIP": ricerca per busta, cliente, marca, referenza, matricola.','Stesso portale: entrando in Riparazioni il colore passa dal verde al grafite.'],open:['Come entra il backoffice: stesso portale con un ruolo diverso o una licenza TSC dedicata?','Numerazione delle buste: la genera il portale o sono prestampate?','Posizioni a magazzino: elenco reale (stanze, cassetti, banchi).','Migrazione dello storico da "DB RIP" e da Arca.','Cambio pila: lo chiude il venditore in boutique (come nel mockup) o passa comunque dal backoffice?']},
+  riparazioni:{from:['Documento di analisi (bozza 02): i venditori aprono le pratiche, ne seguono lo stato e riconsegnano l\'orologio; avanzamento del workflow, assegnazioni e aggiornamento degli stati sono del backoffice.','Il venditore vede 5 fasi semplificate: Accettazione, Valutazione, Attesa cliente, Lavorazione, Riconsegna (variano per tipo: es. CPO finisce "In vendita").','Il bottone "Vista amministrazione" mostra cosa vedrà il backoffice: workflow completo, referente, tecnico, posizione, filtri dedicati.','Monitoraggio al posto dell\'Excel "DB RIP": ricerca per busta, cliente, marca, referenza, matricola.','Stesso portale: entrando in Riparazioni il colore passa dal verde al grafite.'],open:['Come entra il backoffice: stesso portale con un ruolo diverso o una licenza TSC dedicata?','Numerazione delle buste: la genera il portale o sono prestampate?','Posizioni a magazzino: elenco reale (stanze, cassetti, banchi).','Migrazione dello storico da "DB RIP" e da Arca.','Cambio pila: lo chiude il venditore in boutique (come nel mockup) o passa comunque dal backoffice?']},
   'rip-new':{from:['Tipi di pratica: Riparazione, Garanzia, Cambio pila, CPO, Quotazione.','3 foto per busta, un pulsante per ciascuna (richiesta del cliente, 09/11).','Dati dell\'orologio: marca, modello, referenza, matricola e altri identificativi; motivo, note e valore dichiarato a fini assicurativi.','Foto scattate direttamente dalla fotocamera del tablet, senza salvataggi intermedi; più allegati per pratica.','Note per il cliente (vanno sui documenti) separate dalle note interne di laboratorio.','All\'apertura: ricevuta di presa in carico, etichette busta e orologio, e documento di presa in carico inviato al gestionale.'],open:['Significato esatto di Nc, Nm e Cal.','Testo delle clausole della ricevuta.','Modelli attuali delle etichette (contenuto e formato).']},
   busta:{from:['Vista venditore: fase attuale, settimane mancanti (tempistica indicata dall\'amministrazione), data di invio del preventivo per sollecitare, riconsegna (avviso di ritiro con scontrino, poi ritiro).','In valutazione tecnica si sceglie chi valuta: con un tecnico interno si passa alla redazione del preventivo, con la casa madre si affida al laboratorio esterno.','Le settimane si inseriscono una volta sola, in Preventivo accettato: negli stati successivi restano in sola lettura.','Vista amministrazione: stati completi del documento di analisi con data e utente per ognuno; Accettazione e Avviso ritiro restano al venditore.','Workflow per tipo: Riparazione (10 stati, con Attesa lavorazione dopo il preventivo accettato e Controllo prodotto di circa 5 giorni prima della chiusura: se emergono problemi torna in lavorazione), Garanzia senza preventivo, Cambio pila, Riparazione esterna (invio, preventivo della casa madre a Verga, preventivo al cliente, attesa lavorazione, rientro, controllo prodotto), CPO in due fasi, Quotazione.','Preventivo online: il cliente sceglie le voci; se rifiuta la pratica salta alla riconsegna con il costo del solo preventivo.','Documenti collegati a numero pratica e busta: presa in carico, preventivo, scarichi componenti (più di uno), chiusura, avviso di ritiro.','CPO: scheda economica con costi di revisione e certificazione, valore di acquisto e vendita, acquirente finale.'],open:['Listini della casa madre: formato e se importarli per scegliere le voci.','Costo del preventivo rifiutato: fisso o per brand?','CPO: 10 giorni per l\'offerta, serve un avviso automatico alla scadenza?','Quali dati passano al gestionale a ogni stato (via eCube).']},
   prev:{from:['Preventivo online al posto del PDF: una casella per ogni voce e il totale.','Il cliente sceglie le voci e conferma; paga al ritiro. Può anche stampare.','Accesso con link privato oppure con email e password: Verga li vuole entrambi.','La risposta torna sulla busta e va registrata nel gestionale.'],open:['Serve una firma o basta la conferma online?','Come torna il preventivo accettato nel gestionale.']},
@@ -1703,7 +1704,7 @@ const D = (...xs) => Object.fromEntries(xs.map((x, i) => [i, x && {date:x[0], by
 let ripSeq = 430;
 const repairs = [
   {id:'r1', busta:'B-2026-0418', tipo:'Riparazione', clientId:'c1', boutique:'Bottega Storica', by:'Marco Verdi', acc:'2026-09-10T11:20',
-   obj:{tipo:'Orologio', marca:'Rolex', modello:'Submariner', ref:'124060', materiale:'Acciaio', nc:'9X41K2', nm:'', cal:'3230', quadrante:'Nero', meccanismo:'Automatico', bracciale:'Oyster'},
+   obj:{tipo:'Orologio', marca:'Rolex', modello:'Submariner', ref:'124060', materiale:'Acciaio', nc:'9X41K2', nm:'', cal:'3230', colQ:'Nero', quadrante:'', meccanismo:'Automatico', bracciale:'Oyster'},
    motivo:'Revisione completa', valore:9000, ritiro:'2026-10-20', garanzia:false, foto:3, ric:true, et:true,
    noteCliente:'Ritarda di circa 20 secondi al giorno.', noteInterne:'Graffio sulla lunetta già presente all\'accettazione.',
    si:6, dates:D(['2026-09-10T11:20','Marco Verdi'],['2026-09-11T09:30','Andrea Galli'],['2026-09-13T15:00','Elena Bassi'],['2026-09-14T16:05','Elena Bassi'],['2026-09-16T09:12','Cliente'],['2026-09-18T10:00','Elena Bassi'],['2026-09-22T10:00','Elena Bassi']),
@@ -1711,19 +1712,19 @@ const repairs = [
    prev:{stato:'accettato', voci:[{d:'Revisione completa movimento cal. 3230', p:780, ok:true},{d:'Sostituzione guarnizioni e test impermeabilità', p:120, ok:true},{d:'Lucidatura cassa e bracciale', p:220, ok:false}]},
    log:[{date:'2026-09-10T11:20', by:'Marco Verdi', t:'Busta aperta in Bottega Storica'},{date:'2026-09-11T09:30', by:'Andrea Galli', t:'Valutazione tecnica: movimento da revisionare', i:1},{date:'2026-09-14T16:05', by:'Elena Bassi', t:'Preventivo inviato al cliente: 3 voci, € 1.120'},{date:'2026-09-16T09:12', by:'Cliente', t:'Preventivo accettato online: 2 voci su 3 (€ 900)'},{date:'2026-09-22T10:00', by:'Elena Bassi', t:'Riparazione assegnata ad Andrea Galli', i:1}]},
   {id:'r2', busta:'B-2026-0421', tipo:'Riparazione', clientId:'c8', boutique:'Bottega Storica', by:'Marco Verdi', acc:'2026-09-17T15:40',
-   obj:{tipo:'Orologio', marca:'Rolex', modello:'Datejust 41', ref:'126334', materiale:'Acciaio e oro bianco', nc:'', nm:'', cal:'3235', quadrante:'Blu', meccanismo:'Automatico', bracciale:'Jubilee'},
+   obj:{tipo:'Orologio', marca:'Rolex', modello:'Datejust 41', ref:'126334', materiale:'Acciaio e oro bianco', nc:'', nm:'', cal:'3235', colQ:'Blu', quadrante:'', meccanismo:'Automatico', bracciale:'Jubilee'},
    motivo:'Preventivo riparazione', valore:8000, ritiro:'', garanzia:false, foto:3, ric:true, et:true, noteCliente:'Si ferma dopo poche ore.', noteInterne:'',
    si:3, dates:D(['2026-09-17T15:40','Marco Verdi'],['2026-09-18T10:00','Paolo Riva'],['2026-09-20T11:00','Chiara Rinaldi'],['2026-09-21T12:30','Chiara Rinaldi']),
    resp:'Chiara Rinaldi', tecnico:'Paolo Riva', ubic:'Laboratorio Mazzini · banco', 
    prev:{stato:'inviato', link:'verga1947.it/p/R2K7-QW91', voci:[{d:'Revisione completa movimento cal. 3235', p:820, ok:true},{d:'Sostituzione massa oscillante', p:260, ok:true}]},
    log:[{date:'2026-09-17T15:40', by:'Marco Verdi', t:'Busta aperta in Bottega Storica'},{date:'2026-09-21T12:30', by:'Chiara Rinaldi', t:'Preventivo inviato al cliente: 2 voci, € 1.080'}]},
   {id:'r3', busta:'B-2026-0425', tipo:'Riparazione', clientId:'c3', boutique:'Boutique Multibrand', by:'Sara Colombo', acc:'2026-09-19T10:15',
-   obj:{tipo:'Orologio', marca:'Cartier', modello:'Tank Must', ref:'WSTA0041', materiale:'Acciaio', nc:'', nm:'', cal:'', quadrante:'Argenté', meccanismo:'Quarzo', bracciale:'Cinturino in pelle'},
+   obj:{tipo:'Orologio', marca:'Cartier', modello:'Tank Must', ref:'WSTA0041', materiale:'Acciaio', nc:'', nm:'', cal:'', colQ:'Argenté', quadrante:'', meccanismo:'Quarzo', bracciale:'Cinturino in pelle'},
    motivo:'Sostituzione vetro', valore:3200, ritiro:'', garanzia:false, foto:3, ric:true, et:false, noteCliente:'Vetro scheggiato a ore 3.', noteInterne:'',
    si:1, dates:D(['2026-09-19T10:15','Sara Colombo'],['2026-09-19T10:15','Sara Colombo']), resp:'', tecnico:'', ubic:'Cassaforte boutique', prev:{stato:'bozza', voci:[]},
    log:[{date:'2026-09-19T10:15', by:'Sara Colombo', t:'Busta aperta in Boutique Multibrand'}]},
   {id:'r4', busta:'B-2026-0409', tipo:'Riparazione', esterna:true, clientId:'c10', boutique:'Boutique Portofino', by:'Giorgia Costa', acc:'2026-08-28T17:00',
-   obj:{tipo:'Orologio', marca:'Rolex', modello:'Yacht-Master 42', ref:'226659', materiale:'Oro bianco', nc:'', nm:'', cal:'3235', quadrante:'Nero', meccanismo:'Automatico', bracciale:'Oysterflex'},
+   obj:{tipo:'Orologio', marca:'Rolex', modello:'Yacht-Master 42', ref:'226659', materiale:'Oro bianco', nc:'', nm:'', cal:'3235', colQ:'Nero', quadrante:'', meccanismo:'Automatico', bracciale:'Oysterflex'},
    motivo:'Revisione completa', valore:12400, ritiro:'2026-09-30', garanzia:false, foto:3, ric:true, et:true, noteCliente:'', noteInterne:'Inviato alla casa madre per la revisione.',
    si:7, dates:D(['2026-08-28T17:00','Giorgia Costa'],['2026-08-29T10:00','Andrea Galli'],['2026-08-30T11:00','Elena Bassi'],['2026-08-31T09:00','Elena Bassi'],['2026-08-31T10:00','Elena Bassi'],['2026-08-31T10:30','Elena Bassi'],['2026-09-01T18:20','Cliente'],['2026-09-02T11:00','Elena Bassi']),
    resp:'Elena Bassi', tecnico:'Casa madre (esterno)', ubic:'Casa madre (riparazione esterna)', tempi:{sett:3, dal:'2026-09-02', fase:'Lavorazione esterna'}, est:'2026-09-02',
@@ -1731,32 +1732,32 @@ const repairs = [
    prev:{stato:'accettato', voci:[{d:'Revisione completa movimento cal. 3235 (casa madre)', p:1150, ok:true},{d:'Sostituzione guarnizioni e test impermeabilità', p:120, ok:true}]},
    log:[{date:'2026-08-28T17:00', by:'Giorgia Costa', t:'Busta aperta in Boutique Portofino'},{date:'2026-08-30T11:00', by:'Elena Bassi', t:'Orologio spedito alla casa madre', i:1},{date:'2026-08-31T09:00', by:'Elena Bassi', t:'Preventivo della casa madre registrato: 2 voci, € 990', i:1},{date:'2026-08-31T10:30', by:'Elena Bassi', t:'Preventivo inviato al cliente: 2 voci, € 1.270'},{date:'2026-09-01T18:20', by:'Cliente', t:'Preventivo accettato online: 2 voci su 2 (€ 1.270)'},{date:'2026-09-02T11:00', by:'Elena Bassi', t:'Lavorazione confermata alla casa madre', i:1}]},
   {id:'r5', busta:'B-2026-0402', tipo:'Riparazione', clientId:'c7', boutique:'Boutique Patek Philippe', by:'Luca Ferrari', acc:'2026-08-20T12:10',
-   obj:{tipo:'Orologio', marca:'Patek Philippe', modello:'Aquanaut', ref:'5168G', materiale:'Oro bianco', nc:'', nm:'', cal:'324 S C', quadrante:'Kaki', meccanismo:'Automatico', bracciale:'Composite'},
+   obj:{tipo:'Orologio', marca:'Patek Philippe', modello:'Aquanaut', ref:'5168G', materiale:'Oro bianco', nc:'', nm:'', cal:'324 S C', colQ:'Kaki', quadrante:'', meccanismo:'Automatico', bracciale:'Composite'},
    motivo:'Regolazione bracciale', valore:52000, ritiro:'2026-09-26', garanzia:false, foto:3, ric:true, et:true, noteCliente:'', noteInterne:'',
    si:9, dates:D(['2026-08-20T12:10','Luca Ferrari'],['2026-08-21T09:00','Davide Sala'],['2026-08-22T10:00','Elena Bassi'],['2026-08-22T10:30','Elena Bassi'],['2026-08-24T18:40','Cliente'],['2026-08-25T10:00','Elena Bassi'],['2026-08-26T09:00','Elena Bassi'],['2026-09-18T17:30','Andrea Galli'],['2026-09-23T17:30','Elena Bassi'],['2026-09-23T17:45','Elena Bassi']),
    resp:'Elena Bassi', tecnico:'Davide Sala', ubic:'Pronto in boutique per il ritiro', tempi:{sett:4, dal:'2026-08-26', fase:'Lavorazione'}, ass:'2026-08-26', chiusura:'2026-09-23',
    prev:{stato:'accettato', voci:[{d:'Sostituzione cinturino composite e regolazione', p:640, ok:true}]}, att:['Scarico_B-2026-0402.pdf'],
    log:[{date:'2026-08-20T12:10', by:'Luca Ferrari', t:'Busta aperta in Boutique Patek Philippe'},{date:'2026-09-23T17:30', by:'Elena Bassi', t:'Riparazione chiusa, documento di chiusura inviato al gestionale', i:1},{date:'2026-09-23T17:45', by:'Elena Bassi', t:'Orologio rientrato in boutique: pronto per l\'avviso di ritiro'}]},
   {id:'r6', busta:'B-2026-0427', tipo:'Garanzia', clientId:'c4', boutique:'Boutique Portofino', by:'Giorgia Costa', acc:'2026-09-21T11:30',
-   obj:{tipo:'Orologio', marca:'Tudor', modello:'Black Bay 58', ref:'M79030B-0001', materiale:'Acciaio', nc:'', nm:'', cal:'MT5402', quadrante:'Blu', meccanismo:'Automatico', bracciale:'Acciaio'},
+   obj:{tipo:'Orologio', marca:'Tudor', modello:'Black Bay 58', ref:'M79030B-0001', materiale:'Acciaio', nc:'', nm:'', cal:'MT5402', colQ:'Blu', quadrante:'', meccanismo:'Automatico', bracciale:'Acciaio'},
    motivo:'Preventivo riparazione', valore:4200, ritiro:'', garanzia:true, foto:3, ric:true, et:true, noteCliente:'La corona non si avvita bene.', noteInterne:'Acquistato da noi a maggio 2026.',
    si:1, dates:D(['2026-09-21T11:30','Giorgia Costa'],['2026-09-21T11:30','Giorgia Costa']), resp:'Chiara Rinaldi', tecnico:'', ubic:'Cassaforte boutique', prev:{stato:'', voci:[]},
    log:[{date:'2026-09-21T11:30', by:'Giorgia Costa', t:'Busta in garanzia aperta in Boutique Portofino'}]},
   {id:'r7', busta:'CPO-2026-0031', tipo:'CPO', clientId:'c10', boutique:'Bottega Storica', by:'Marco Verdi', acc:'2026-09-18T10:00',
-   obj:{tipo:'Orologio', marca:'Rolex', modello:'Submariner', ref:'116610LN', materiale:'Acciaio', nc:'', nm:'', cal:'3135', quadrante:'Nero', meccanismo:'Automatico', bracciale:'Oyster'},
+   obj:{tipo:'Orologio', marca:'Rolex', modello:'Submariner', ref:'116610LN', materiale:'Acciaio', nc:'', nm:'', cal:'3135', colQ:'Nero', quadrante:'', meccanismo:'Automatico', bracciale:'Oyster'},
    motivo:'Valutazione CPO', valore:11000, ritiro:'', garanzia:false, foto:3, ric:true, et:true, noteCliente:'Scatola e garanzia originali.', noteInterne:'Offerta entro il 28/09 (10 giorni).',
    si:2, dates:D(['2026-09-18T10:00','Marco Verdi'],['2026-09-18T10:00','Marco Verdi'],['2026-09-20T15:00','Andrea Galli']), resp:'Elena Bassi', tecnico:'Andrea Galli', ubic:'Laboratorio Mazzini · banco', tempi:{sett:1, dal:'2026-09-20', fase:'Valutazione'}, owner:'cliente', prev:{stato:'bozza', voci:[]},
    eco:{acquisto:'', revisione:'', certificazione:'', documenti:'Scatola e garanzia originali', vendita:'', acquirente:''},
    log:[{date:'2026-09-18T10:00', by:'Marco Verdi', t:'Busta CPO aperta a nome del cliente'},{date:'2026-09-20T15:00', by:'Andrea Galli', t:'Valutazione tecnica registrata', i:1}]},
   {id:'r8', busta:'B-2026-0398', tipo:'Riparazione', clientId:'c9', boutique:'Boutique Multibrand', by:'Sara Colombo', acc:'2026-08-05T16:00',
-   obj:{tipo:'Orologio', marca:'Cartier', modello:'Panthère', ref:'WSPN0007', materiale:'Acciaio', nc:'', nm:'', cal:'', quadrante:'Argenté', meccanismo:'Quarzo', bracciale:'Acciaio'},
+   obj:{tipo:'Orologio', marca:'Cartier', modello:'Panthère', ref:'WSPN0007', materiale:'Acciaio', nc:'', nm:'', cal:'', colQ:'Argenté', quadrante:'', meccanismo:'Quarzo', bracciale:'Acciaio'},
    motivo:'Preventivo riparazione', valore:4500, ritiro:'', garanzia:false, foto:3, ric:true, et:true, noteCliente:'', noteInterne:'',
    si:9, dates:D(['2026-08-05T16:00','Sara Colombo'],['2026-08-06T10:00','Paolo Riva'],['2026-08-08T12:00','Chiara Rinaldi'],['2026-08-08T12:10','Chiara Rinaldi'],null,null,null,null,null,['2026-08-14T10:00','Cliente']),
    closed:true, esito:'rifiutato', resp:'Chiara Rinaldi', tecnico:'Paolo Riva', ubic:'Riconsegnato al cliente', rifiuto:'2026-08-14', ritiroD:'2026-08-20', costoPrev:50, avviso:true, scontrino:{n:'0042-0790', tot:50},
    prev:{stato:'rifiutato', voci:[{d:'Sostituzione modulo al quarzo', p:390, ok:false}]},
    log:[{date:'2026-08-05T16:00', by:'Sara Colombo', t:'Busta aperta'},{date:'2026-08-14T10:00', by:'Cliente', t:'Preventivo rifiutato online'},{date:'2026-08-20T12:00', by:'Sara Colombo', t:'Orologio riconsegnato, costo del preventivo € 50'}]},
   {id:'r9', busta:'B-2026-0423', tipo:'Riparazione', clientId:'c6', boutique:'Boutique Multibrand', by:'Sara Colombo', acc:'2026-09-18T12:00',
-   obj:{tipo:'Orologio', marca:'Tudor', modello:'Ranger', ref:'M79950-0001', materiale:'Acciaio', nc:'', nm:'', cal:'MT5402', quadrante:'Nero', meccanismo:'Automatico', bracciale:'Acciaio'},
+   obj:{tipo:'Orologio', marca:'Tudor', modello:'Ranger', ref:'M79950-0001', materiale:'Acciaio', nc:'', nm:'', cal:'MT5402', colQ:'Nero', quadrante:'', meccanismo:'Automatico', bracciale:'Acciaio'},
    motivo:'Revisione completa', valore:3100, ritiro:'', garanzia:false, foto:3, ric:true, et:true, noteCliente:'Perde la carica in un giorno.', noteInterne:'',
    si:4, dates:D(['2026-09-18T12:00','Sara Colombo'],['2026-09-19T09:00','Davide Sala'],['2026-09-19T16:00','Chiara Rinaldi'],['2026-09-20T10:00','Chiara Rinaldi'],['2026-09-23T19:10','Cliente']),
    resp:'Chiara Rinaldi', tecnico:'', ubic:'Laboratorio Capelli · banco', tempi:{sett:3, dal:'2026-09-23', fase:'Lavorazione'},
@@ -1814,7 +1815,7 @@ function boLight(r){
   if (stato(r)[2] === 'c') return {k:'wait', c:'amber', l:'Attesa cliente'};
   if (stato(r)[2] === 'v') return {k:'v', c:'blue', l:'In boutique'};
   if (late(r)) return {k:'late', c:'red', l:'In ritardo'};
-  if (stato(r)[0] === 'Preventivo accettato') return {k:'nass', c:'red', l:'Da assegnare'};
+  if (stato(r)[0] === 'Attesa lavorazione' && !r.esterna && !r.tecnico) return {k:'nass', c:'red', l:'Da assegnare'};
   return r.tecnico ? {k:'work', c:'ok', l:'In corso'} : {k:'todo', c:'red', l:'Da gestire'};
 }
 const light = r => { const x = S.ripBO ? boLight(r) : ripLight(r); return `<span class="tag ${x.c}"><span class="dotl ${x.c}"></span>${x.l}</span>`; };
@@ -1822,7 +1823,7 @@ const boBtn = () => `<button class="btn" data-act="rip-bo">${ic(S.ripBO ? 'eyeOf
 const boBanner = () => S.ripBO ? `<div class="banner bo">${ic('eye')}<div class="grow"><p><b>Vista amministrazione e backoffice · anteprima.</b> Qui si gestisce tutto il workflow: valutazione tecnica, preventivo, assegnazione, lavorazione, chiusura e documenti verso il gestionale. Il venditore vede solo le fasi semplificate e fa accettazione e riconsegna.</p></div></div>` : '';
 const RIP_CHIPS = {
   v:[['aperte','Aperte',r => !r.closed],['val','In valutazione',r => ripLight(r).k === 'val'],['wait','Attesa cliente',r => ripLight(r).k === 'wait'],['work','In lavorazione',r => ['work','sale'].includes(ripLight(r).k)],['ready','Da fare in boutique',r => ['ready','todo'].includes(ripLight(r).k)],['late','In ritardo',late],['chiuse','Chiuse',r => r.closed],['tutte','Tutte',() => true]],
-  b:[['aperte','Aperte',r => !r.closed],['todo','Da gestire',r => ['todo','late','nass'].includes(boLight(r).k)],['nass','Preventivo accettato, non assegnato',r => boLight(r).k === 'nass'],['wait','Attesa cliente',r => boLight(r).k === 'wait'],['est','Laboratori esterni',r => !r.closed && r.esterna],['cpo','CPO',r => !r.closed && r.tipo === 'CPO'],['late','In ritardo',late],['chiuse','Chiuse',r => r.closed],['tutte','Tutte',() => true]],
+  b:[['aperte','Aperte',r => !r.closed],['todo','Da gestire',r => ['todo','late','nass'].includes(boLight(r).k)],['nass','In attesa lavorazione, senza tecnico',r => boLight(r).k === 'nass'],['wait','Attesa cliente',r => boLight(r).k === 'wait'],['est','Laboratori esterni',r => !r.closed && r.esterna],['cpo','CPO',r => !r.closed && r.tipo === 'CPO'],['late','In ritardo',late],['chiuse','Chiuse',r => r.closed],['tutte','Tutte',() => true]],
 };
 const miniSteps = (n, cur, done) => `<div class="mini-steps">${Array.from({length:n}, (_, i) => `<i class="${done || i < cur ? 'done' : i === cur ? 'cur' : ''}"></i>`).join('')}</div>`;
 
@@ -1845,11 +1846,11 @@ function vRip(){
     <label class="field"><span style="white-space:nowrap">Busta, cliente, marca, referenza o matricola</span><input class="in" id="rf-q" value="${esc(f.q)}" placeholder="Es. B-2026-0418"></label>
     <label class="field"><span>Tipo</span><select class="sel" data-rf="tipo">${opts(Object.keys(RIP_TIPI), f.tipo, 'Tutti')}</select></label>
     <label class="field"><span>Boutique</span><select class="sel" data-rf="boutique">${opts(BOUTIQUES.map(b => b.name), f.boutique, 'Tutte')}</select></label>
-    ${bo ? `<label class="field"><span>Responsabile</span><select class="sel" data-rf="resp">${opts(BACKOFFICE, f.resp, 'Tutti')}</select></label>
+    ${bo ? `<label class="field"><span>Referente</span><select class="sel" data-rf="resp">${opts(BACKOFFICE, f.resp, 'Tutti')}</select></label>
     <label class="field"><span>Tecnico</span><select class="sel" data-rf="tecnico">${opts(TECNICI, f.tecnico, 'Tutti')}</select></label>` : ''}
   </div>
   <div class="card tbl-wrap"><table class="tbl">
-    <thead><tr><th>Stato</th><th>Busta</th><th>Cliente</th><th>Oggetto</th><th>${bo ? 'Workflow' : 'Fase'}</th>${bo ? '<th>Responsabile · tecnico · dove</th>' : ''}<th>Tempistica</th><th style="text-align:right">Preventivo</th></tr></thead>
+    <thead><tr><th>Stato</th><th>Busta</th><th>Cliente</th><th>Oggetto</th><th>${bo ? 'Workflow' : 'Fase'}</th>${bo ? '<th>Referente · tecnico · dove</th>' : ''}<th>Tempistica</th><th style="text-align:right">Preventivo</th></tr></thead>
     <tbody>${list.map(r => { const c = RC(r.clientId), w = wf(r); return `<tr class="click" data-go="busta" data-id="${r.id}">
       <td>${light(r)}</td>
       <td style="white-space:nowrap"><b class="mono">${esc(r.busta)}</b><div class="faint" style="font-size:12px">${esc(r.tipo)}${r.esterna ? ' esterna' : ''} · ${fmtD(r.acc)}</div></td>
@@ -1865,7 +1866,7 @@ function vRip(){
 }
 
 /* ---- accettazione ---- */
-const blankRn = (clientId = null) => ({clientId, tipo:'Riparazione', obj:{tipo:'Orologio', marca:'', modello:'', ref:'', materiale:'', nc:'', nm:'', cal:'', quadrante:'', colQ:'', meccanismo:'', bracciale:''}, motivo:'Preventivo riparazione', valore:'', ritiro:'', garanzia:false, photos:[null, null, null], att:[], noteCliente:'', noteInterne:'', prom:'', promD:'', cv:{n:'', d:'2026-09-24', valore:''}, q:''});
+const blankRn = (clientId = null) => ({clientId, tipo:'Riparazione', obj:{tipo:'Orologio', marca:'', modello:'', ref:'', materiale:'', nc:'', nm:'', cal:'', quadrante:'', colQ:'', meccanismo:'', bracciale:'', altraMarca:''}, motivo:'Preventivo riparazione', valore:'', ritiro:'', garanzia:false, photos:[null, null, null], att:[], noteCliente:'', noteInterne:'', prom:'', promD:'', cv:{n:'', d:'2026-09-24', valore:''}, q:''});
 function vRipNew(){
   const n = S.rn, cv = n.tipo === 'Conto vendita', c = cv ? VERGA_VINTAGE : n.clientId ? C(n.clientId) : null;
   const inp = (k, label, extra = '') => `<label class="field"><span>${label}</span><input class="in" data-rn="obj.${k}" value="${esc(n.obj[k])}" ${extra}></label>`;
@@ -1888,14 +1889,15 @@ function vRipNew(){
       <div class="fgrid">
         <label class="field"><span>Tipo</span><select class="sel" data-rn="obj.tipo">${opts(['Orologio','Orologio da tavolo','Gioiello','Altro'], n.obj.tipo)}</select></label>
         <label class="field"><span>Marca <em>*</em></span><select class="sel" data-rn="obj.marca">${opts([...BRANDS.filter(b => !['Rolex CPO','Verga Pre-Owned'].includes(b)), 'Altra marca'], n.obj.marca, 'Seleziona')}</select></label>
+        ${n.obj.marca === 'Altra marca' ? inp('altraMarca','Quale marca? <em>*</em>','placeholder="Scrivi il marchio"') : ''}
         ${inp('modello','Modello <em>*</em>','placeholder="Es. Submariner"')}
         ${inp('ref','Referenza','class="in mono" placeholder="Es. 124060"')}
         ${inp('materiale','Materiale','placeholder="Es. acciaio, oro giallo"')}
         ${inp('nc','Numero cassa (Nc)')}
         ${inp('nm','Numero movimento (Nm)')}
         ${inp('cal','Calibro (Cal)')}
-        ${inp('quadrante','Quadrante')}
-        ${inp('colQ','Colore quadrante')}
+        ${inp('colQ','Colore quadrante','placeholder="Es. nero, blu"')}
+        ${inp('quadrante','Tipo quadrante','placeholder="Es. indici, numeri romani"')}
         <label class="field"><span>Meccanismo</span><select class="sel" data-rn="obj.meccanismo">${opts(['Automatico','Carica manuale','Quarzo'], n.obj.meccanismo, '—')}</select></label>
         ${inp('bracciale','Bracciale','placeholder="Es. Oyster, pelle"')}
       </div>
@@ -1976,7 +1978,7 @@ function boSteps(r){
 const FASE_MSG = {'Accettazione':'Busta aperta in boutique.','Valutazione':'Il laboratorio sta valutando l\'orologio.','Attesa cliente':'Abbiamo inviato la proposta al cliente: aspettiamo la sua risposta.','Lavorazione':'L\'orologio è in lavorazione.','Lavorazione esterna':'L\'orologio è presso un laboratorio esterno o la casa madre.','Preparazione':'L\'orologio è in revisione e certificazione per la vendita.','In vendita':'L\'orologio è in vendita.','Intervento':'Intervento da fare in boutique.'};
 /* stati di lavorazione che il venditore deve distinguere */
 const STATO_MSG = {
-  'Attesa lavorazione': r => r.esterna ? 'Il cliente ha accettato e la casa madre ha l\'ok: l\'orologio è in coda, la lavorazione non è ancora iniziata.' : 'Preventivo accettato: l\'orologio è in coda al laboratorio, il tecnico non ha ancora iniziato.',
+  'Attesa lavorazione': r => r.esterna ? 'Il cliente ha accettato e la casa madre ha l\'ok: l\'orologio è in coda, la lavorazione non è ancora iniziata.' : 'Preventivo accettato: l\'orologio è in coda al laboratorio, in attesa che un tecnico lo prenda in carico.',
   'Lavorazione': () => 'Il tecnico sta lavorando sull\'orologio.',
   'Rientro oggetto': () => 'La casa madre ha finito: l\'orologio sta rientrando.',
   'Controllo prodotto': () => 'Lavorazione finita: l\'orologio è in controllo per circa 5 giorni prima della riconsegna.',
@@ -2028,7 +2030,7 @@ function oggettoCard(r){
   return `<section class="card">
     <div class="card-h">${ic('watch')}<h2>Oggetto</h2></div>
     <div class="card-b stack" style="gap:14px"><dl class="kv">
-      ${[['Tipo', r.obj.tipo],['Materiale', r.obj.materiale],['Matricola (Nc)', r.obj.nc],['Nm', r.obj.nm],['Calibro', r.obj.cal],['Quadrante', r.obj.quadrante],['Meccanismo', r.obj.meccanismo],['Bracciale', r.obj.bracciale],['Valore dichiarato', r.valore ? eur(+r.valore) : ''],...(r.cv ? [['Conto vendita', `${r.cv.n} del ${fmtD(r.cv.d)}`]] : [])].map(([k, v]) => `<dt>${k}</dt><dd>${esc(v || '—')}</dd>`).join('')}
+      ${[['Tipo', r.obj.tipo],['Materiale', r.obj.materiale],['Matricola (Nc)', r.obj.nc],['Nm', r.obj.nm],['Calibro', r.obj.cal],['Colore quadrante', r.obj.colQ],['Tipo quadrante', r.obj.quadrante],['Meccanismo', r.obj.meccanismo],['Bracciale', r.obj.bracciale],['Valore dichiarato', r.valore ? eur(+r.valore) : ''],...(r.cv ? [['Conto vendita', `${r.cv.n} del ${fmtD(r.cv.d)}`]] : [])].map(([k, v]) => `<dt>${k}</dt><dd>${esc(v || '—')}</dd>`).join('')}
     </dl>
     <div class="thumbs">${(r.photos && r.photos.length ? r.photos : Array(Math.min(r.foto, 3)).fill('')).map(p => `<span class="th sm">${p ? `<img src="${p}" alt="">` : `<span class="ph">${ic('watch')}</span>`}</span>`).join('')}</div>
     <span class="faint" style="font-size:12px">${r.foto} foto scattate all'accettazione</span>
@@ -2054,20 +2056,23 @@ function boPanel(r){
   else if (n === 'Invio laboratorio esterno') body = `<p class="muted" style="margin:0">Spedisci l'orologio alla casa madre o al laboratorio esterno. Al passo successivo registri il preventivo che ti mandano.</p>
       <label class="field" style="max-width:320px"><span>Riferimento del documento di uscita (DDT emesso dal gestionale)</span><input class="in mono" data-rb="ddt" data-id="${r.id}" value="${esc(r.ddt || '')}" placeholder="Es. DDT 2026/0187"></label>${next()}`;
   else if (n === 'Preventivo casa madre') body = cmEditor(r);
+  else if (n === 'Certificazione Rolex') body = `<p class="muted" style="margin:0">L'orologio parte per la certificazione Rolex. Indica il documento di uscita, come per le riparazioni esterne.</p>
+      <label class="field" style="max-width:320px"><span>Riferimento del documento di uscita (DDT emesso dal gestionale)</span><input class="in mono" data-rb="ddt" data-id="${r.id}" value="${esc(r.ddt || '')}" placeholder="Es. DDT 2026/0201"></label>${next()}`;
   else if (['Redazione preventivo','Redazione offerta','Comunicazione quotazione'].includes(n)) body = (r.esterna && r.prevCM?.voci?.length ? `<div class="banner info" style="margin:0">${ic('info')}<div class="grow"><p>Preventivo della casa madre: <b>${eur(cmTot(r))}</b> (costo interno${r.prevCM.file ? ', ' + esc(r.prevCM.file) : ''}). Le voci sono già copiate qui sotto: aggiorna descrizioni e prezzi per il cliente.${r.prev.voci.length ? ` Margine attuale: <b>${eur(prevTot(r) - cmTot(r))}</b>.` : ''}</p></div></div>` : '') + prevEditor(r);
   else if (n === 'Controllo prodotto') body = `<p class="muted" style="margin:0">L'orologio resta in controllo circa 5 giorni: funzionamento e precisione, impermeabilità, estetica di cassa e bracciale. ${r.dates?.[r.si] ? `In controllo dal <b>${fmtD(r.dates[r.si].date)}</b> (${inStatoTxt(r) === 'oggi' ? 'da oggi' : 'da ' + inStatoTxt(r)}).` : ''}</p>
       <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap"><button class="btn" data-act="rb-redo" data-id="${r.id}">${ic('wrench')}Problemi riscontrati: torna in lavorazione</button><button class="btn btn-primary" data-act="rb-next" data-id="${r.id}">${ic('arrow')}Controllo superato</button></div>`;
   else if (n === 'Preventivo accettato' && r.esterna) body = `<p class="muted" style="margin:0">Il cliente ha accettato ${eur(prevTot(r, true))}. Conferma la lavorazione alla casa madre.</p>${next('Confermato alla casa madre: attesa lavorazione')}`;
-  else if (n === 'Attesa lavorazione') body = `<p class="muted" style="margin:0">${r.esterna ? 'L\'orologio è alla casa madre in attesa della lavorazione.' : `Lavorazione assegnata a ${esc(r.tecnico || 'nessun tecnico')}, in coda al laboratorio.`}</p>${next()}`;
-  else if (n === 'Preventivo accettato') body = `<p class="muted" style="margin:0">Il cliente ha accettato ${eur(prevTot(r, true))}. Assegna la lavorazione al tecnico.</p>
-      <label class="field"><span>Tecnico</span><select class="sel" data-rb="tecnico" data-id="${r.id}">${opts(TECNICI, r.tecnico, 'Nessun tecnico')}</select></label>${next('Assegna: passa in attesa lavorazione')}`;
+  else if (n === 'Attesa lavorazione' && r.esterna) body = `<p class="muted" style="margin:0">L'orologio è alla casa madre in attesa della lavorazione.</p>${next()}`;
+  else if (n === 'Attesa lavorazione') body = `<p class="muted" style="margin:0">L'orologio è in coda al laboratorio. Scegli il tecnico che prende in carico la lavorazione.</p>
+      <label class="field"><span>Tecnico che prende in carico</span><select class="sel" data-rb="tecnico" data-id="${r.id}">${opts(TECNICI.filter(t => t !== CASA_MADRE), r.tecnico === CASA_MADRE ? '' : r.tecnico, 'Scegli il tecnico')}</select></label>${next('Assegna: passa in lavorazione')}`;
+  else if (n === 'Preventivo accettato') body = `<p class="muted" style="margin:0">Il cliente ha accettato ${eur(prevTot(r, true))}. Il tecnico si sceglie al passo successivo, quando la lavorazione viene presa in carico.</p>${next('Passa in attesa lavorazione')}`;
   else if (/Lavorazione|Revisione/.test(n)) body = `<div class="label">Documenti di scarico componenti e lavorazioni · più file per pratica</div>
       <div class="att">${(r.att || []).map(a => `<span class="tag">${ic('clip')}${esc(a)}</span>`).join('') || '<span class="faint">Nessun file allegato</span>'}<label class="btn btn-sm">${ic('clip')}Allega file<input type="file" class="rb-att" data-id="${r.id}" multiple hidden></label></div>
       <p class="faint" style="margin:0;font-size:12px">Lo scarico dei componenti si fa sul gestionale con il numero di busta <b class="mono">${esc(r.busta)}</b>: i documenti restano collegati alla pratica (via eCube).</p>${next(n === 'Lavorazione' ? 'Lavoro finito: passa al controllo' : undefined)}`;
   else if (n === 'Chiusura riparazione') body = `<p class="muted" style="margin:0">Documento di chiusura inviato al gestionale con matricola, intervento eseguito, costo del preventivo e riferimenti ai documenti di scarico. Quando l'orologio è in boutique, passa la busta al venditore.</p>${next('Chiudi riparazione')}`;
   else if (n === 'Vendita finale') body = `<p class="muted" style="margin:0">Registra il valore di vendita e l'acquirente finale nella scheda economica, poi chiudi la pratica.</p>${next('Vendita registrata: chiudi la pratica')}`;
   else body = next();
-  if (TEMPI_ST.includes(n) && !r.reso && !inRic(r)) body = tempiField(r) + body;
+  if ((TEMPI_ST.includes(n) || tempiEdit(r)) && !r.reso && !inRic(r)) body = tempiField(r) + body;
   return `<section class="card">${head}<div class="card-b stack" style="gap:12px">${body}</div></section>`;
 }
 const cmTot = r => (r.prevCM?.voci || []).reduce((t, v) => t + v.p, 0);
@@ -2083,11 +2088,13 @@ function cmEditor(r){
 const TEMPI_ST = ['Preventivo accettato','Attesa lavorazione','Lavorazione','Revisione interna o esterna','Eventuale lavorazione interna o esterna'];
 /* le settimane si inseriscono una volta sola, nel primo stato della lavorazione (Preventivo accettato); dopo restano in sola lettura */
 const tempiSt = r => wf(r).stati.map(x => x[0]).find(x => TEMPI_ST.includes(x));
-const tempiEdit = r => !r.closed && !r.reso && stato(r)[0] === tempiSt(r);
+/* garanzia affidata all'esterno: le settimane restano libere, si aggiornano in ogni stato della lavorazione esterna */
+const tempiLibero = r => r.tipo === 'Garanzia' && r.esterna;
+const tempiEdit = r => !r.closed && !r.reso && !inRic(r) && (tempiLibero(r) ? r.si >= 2 : stato(r)[0] === tempiSt(r));
 const tempiInfo = r => scad(r) ? `${nSett(r.tempi.sett)} dal ${fmtD(tDal(r))} (${tStartLbl(r)}) · scadenza ${fmtD(scad(r))}${r.closed ? '' : ` · <b style="color:${tempiCol(r)}">${mancaTxt(r)}</b>`}` : 'Settimane non inserite.';
 const tempiField = r => !tempiEdit(r) ? `<p class="faint" style="margin:0;font-size:12.5px;display:flex;gap:8px;align-items:center">${ic('clock')}<span>Tempistica: ${tempiInfo(r)}</span></p>` : `<div class="banner" style="margin:0;align-items:center">${ic('clock')}<div class="grow stack" style="gap:6px">
     <label class="field" style="max-width:260px"><span><b>Tempistica: quante settimane servono?</b></span><input class="in num" type="number" min="0" max="52" data-rb="sett" data-id="${r.id}" value="${esc(r.tempi?.sett || '')}" placeholder="Es. 4"></label>
-    <p style="margin:0;font-size:12.5px">${scad(r) ? `${nSett(r.tempi.sett)} dal ${fmtD(tDal(r))} (${tStartLbl(r)}) · scadenza ${fmtD(scad(r))} · <b style="color:${tempiCol(r)}">${mancaTxt(r)}</b>` : `Le settimane partono ${r.esterna ? 'dalla conferma alla casa madre' : 'dall\'accettazione del preventivo'}. Il venditore vedrà quante ne mancano e se la busta è in ritardo.`}</p></div></div>`;
+    <p style="margin:0;font-size:12.5px">${scad(r) ? `${nSett(r.tempi.sett)} dal ${fmtD(tDal(r))} (${tStartLbl(r)}) · scadenza ${fmtD(scad(r))} · <b style="color:${tempiCol(r)}">${mancaTxt(r)}</b>` : `Le settimane partono ${r.esterna ? 'dalla conferma alla casa madre' : 'dall\'accettazione del preventivo'}.${tempiLibero(r) ? ' Garanzia esterna: il campo resta libero, aggiornalo quando la casa madre comunica i tempi.' : ''} Il venditore vedrà quante ne mancano e se la busta è in ritardo.`}</p></div></div>`;
 function prevEditor(r){
   const v = r.prev.voci, lbl = r.tipo === 'CPO' ? 'offerta' : r.tipo === 'Quotazione' ? 'quotazione' : 'preventivo';
   return `<div class="label">Voci ${lbl === 'offerta' ? 'dell\'offerta' : lbl === 'quotazione' ? 'della quotazione' : 'del preventivo'}${lbl === 'preventivo' ? ' · dal listino della casa madre o lavorazioni interne' : ''}</div>
@@ -2100,11 +2107,11 @@ function gestioneCard(r){
   return `<section class="card">
     <div class="card-h">${ic('pin')}<h2>Gestione</h2></div>
     <div class="card-b stack" style="gap:12px">
-      <label class="field"><span>Responsabile della pratica</span><select class="sel" data-rb="resp" data-id="${r.id}">${opts(BACKOFFICE, r.resp, 'Da assegnare')}</select></label>
+      <label class="field"><span>Referente della pratica</span><select class="sel" data-rb="resp" data-id="${r.id}">${opts(BACKOFFICE, r.resp, 'Da assegnare')}</select></label>
       <label class="field"><span>Tecnico assegnato</span><select class="sel" data-rb="tecnico" data-id="${r.id}">${opts(TECNICI, r.tecnico, 'Nessun tecnico')}</select></label>
       <label class="field"><span>Posizione fisica</span><select class="sel" data-rb="ubic" data-id="${r.id}">${opts(UBICAZIONI, r.ubic)}</select></label>
       ${tempiEdit(r) ? `<label class="field"><span>Tempistica · settimane per ${esc(faseN(r).toLowerCase())}</span><input class="in num" type="number" min="0" max="52" data-rb="sett" data-id="${r.id}" value="${esc(r.tempi?.sett || '')}" placeholder="Es. 4"></label>` : '<div class="field"><span>Tempistica</span></div>'}
-      <p class="faint" style="margin:0;font-size:12.5px">${scad(r) || !tempiEdit(r) ? tempiInfo(r) + (tempiEdit(r) || scad(r) ? '' : ` Si inseriscono in “${esc(tempiSt(r) || '')}” e poi non si modificano più.`) : 'Inserisci le settimane adesso: dopo questo passo non si possono più cambiare. Il venditore vede quanto manca e se la busta è in ritardo.'}</p>
+      <p class="faint" style="margin:0;font-size:12.5px">${scad(r) || !tempiEdit(r) ? tempiInfo(r) + (tempiEdit(r) || scad(r) ? '' : ` Si inseriscono in “${esc(tempiSt(r) || '')}” e poi non si modificano più.`) : tempiLibero(r) ? 'Garanzia esterna: le settimane restano modificabili per tutta la lavorazione esterna.' : 'Inserisci le settimane adesso: dopo questo passo non si possono più cambiare. Il venditore vede quanto manca e se la busta è in ritardo.'}</p>
     </div>
   </section>`;
 }
@@ -2121,11 +2128,11 @@ function dateCard(r){
 function docCard(r){
   const n = r.busta.slice(-4), st = (ok, t) => `<span class="tag ${ok ? 'ok' : ''}" style="height:22px">${t}</span>`;
   const rows = [
-    ['Ricevuta di presa in carico', 'Portale', st(r.ric, r.ric ? 'Firmata' : 'Da firmare')],
+    ['Ricevuta di presa in carico', 'Portale', st(r.ric, r.ric ? (r.ricFile ? 'Firmata su carta' : 'Firmata') : 'Da firmare')],
     ['Etichette busta e orologio', 'Portale', st(r.et, r.et ? 'Stampate' : 'Da stampare')],
     ['Documentazione fotografica', 'Portale', st(r.foto, `${r.foto} foto`)],
     [`Documento di presa in carico · PIC ${n}`, 'Gestionale', st(true, 'Inviato via eCube')],
-    ...(r.esterna ? [[`Documento di uscita verso la casa madre${r.ddt ? ' · ' + r.ddt : ''}`, 'Gestionale · riferimento inserito a mano', st(!!r.ddt, r.ddt ? 'Indicato' : 'Da indicare')]] : []),
+    ...(r.esterna || r.tipo === 'CPO' ? [[`Documento di uscita verso ${r.tipo === 'CPO' ? 'la certificazione Rolex' : 'la casa madre'}${r.ddt ? ' · ' + r.ddt : ''}`, 'Gestionale · riferimento inserito a mano', st(!!r.ddt, r.ddt ? 'Indicato' : 'Da indicare')]] : []),
     ...(r.prevCM?.voci?.length ? [['Preventivo casa madre' + (r.prevCM.file ? ' · ' + r.prevCM.file : ''), 'Interno, non lo vede il cliente', st(true, eur(cmTot(r)))]] : []),
     ...(r.prev?.voci?.length ? [[r.tipo === 'CPO' ? 'Offerta' : r.tipo === 'Quotazione' ? 'Quotazione' : 'Preventivo', 'Portale', st(['accettato','inviato'].includes(r.prev.stato), ({bozza:'In bozza',inviato:'Inviato',accettato:'Accettato',rifiutato:'Rifiutato'})[r.prev.stato] || '—')]] : []),
     ...(r.att || []).map(a => [`Scarico componenti · ${a}`, 'Gestionale', st(true, 'Collegato')]),
@@ -2376,12 +2383,13 @@ function renderModal(){
     b = `<div class="paper" id="print-area">
         <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><span class="logo" style="height:56px;--logo-a:#004d43;--logo-b:#007565">${LOGO_MARK}</span><div style="text-align:right"><b>Ricevuta n. <span class="mono">${esc(r.busta)}</span></b><br>${fmtDT(r.acc)} · ${esc(r.boutique)}</div></div>
         <h4>Cliente</h4><p>${esc(fullName(c))}${a ? ` · ${esc(a.via)}${a.citta ? ', ' + esc(a.cap) + ' ' + esc(a.citta) : ''}` : ''}<br>CF ${esc(c.cf || '—')} · Tel. ${esc(c.tel || '—')} · ${esc(c.email || '—')}${c.pec ? ` · PEC ${esc(c.pec)}` : ''}</p>
-        <h4>Oggetto</h4><p>${esc(r.obj.tipo)} ${esc(objName(r))} · ref. ${esc(r.obj.ref || '—')}${r.obj.nc ? ` · Nc ${esc(r.obj.nc)}` : ''}${r.obj.cal ? ` · cal. ${esc(r.obj.cal)}` : ''}<br>${[r.obj.materiale, r.obj.quadrante && 'quadrante ' + r.obj.quadrante, r.obj.bracciale].filter(Boolean).map(esc).join(' · ')}<br><b>${r.foto}</b> foto scattate alla presenza del cliente</p>
+        <h4>Oggetto</h4><p>${esc(r.obj.tipo)} ${esc(objName(r))} · ref. ${esc(r.obj.ref || '—')}${r.obj.nc ? ` · Nc ${esc(r.obj.nc)}` : ''}${r.obj.cal ? ` · cal. ${esc(r.obj.cal)}` : ''}<br>${[r.obj.materiale, r.obj.colQ && 'quadrante ' + r.obj.colQ, r.obj.quadrante && 'tipo quadrante ' + r.obj.quadrante, r.obj.bracciale].filter(Boolean).map(esc).join(' · ')}<br><b>${r.foto}</b> foto scattate alla presenza del cliente</p>
         <h4>Intervento richiesto</h4><p>${esc(r.motivo)}${r.garanzia ? ' · in garanzia' : ''} · valore dichiarato ${r.valore ? eur(+r.valore) : '—'}${r.noteCliente ? `<br>Note: ${esc(r.noteCliente)}` : ''}</p>
         <h4>Clausole</h4><p class="faint">L'oggetto è custodito gratuitamente fino al termine ultimo di ritiro. <i>Testo definitivo delle clausole da ricevere da Verga.</i></p>
-        ${r.firma ? `<h4>Firma del cliente</h4>${sigImg(r.firma, 70)}<p class="faint">Firmata sul tablet il ${fmtDT(r.firmaAt)}</p>` : ''}
+        ${r.firma ? `<h4>Firma del cliente</h4>${sigImg(r.firma, 70)}<p class="faint">Firmata sul tablet il ${fmtDT(r.firmaAt)}</p>` : r.ricFile ? `<h4>Firma del cliente</h4><p class="faint">Firmata su carta · ricevuta caricata: ${esc(r.ricFile)}</p>` : `<div class="sig-line"><span>Data ____ / ____ / ________</span><span>Firma del cliente</span></div>`}
       </div>
-      ${r.firma ? '' : r.ric ? '<p class="faint" style="margin:0;font-size:12px">Ricevuta già firmata dal cliente (firma su carta, prima del portale).</p>' : '<div class="field"><span>Firma del cliente</span><canvas class="sig" id="sig" aria-label="Area firma"></canvas><button class="link" data-act="sig-clear" style="align-self:flex-end;font-size:12px">Cancella firma</button></div>'}`;
+      ${!r.ric ? `<div class="banner" style="margin:0">${ic('print')}<div class="grow"><p style="margin:0">Cliente non presente? <b>Stampa</b> la ricevuta con lo spazio per la firma e, quando torna firmata, caricala qui.</p></div><label class="btn btn-sm">${ic('clip')}Carica ricevuta firmata<input type="file" class="ric-up" data-id="${r.id}" accept="application/pdf,image/*" hidden></label></div>` : ''}
+      ${r.firma || r.ricFile ? '' : r.ric ? '<p class="faint" style="margin:0;font-size:12px">Ricevuta già firmata dal cliente (firma su carta, prima del portale).</p>' : '<div class="field"><span>Firma del cliente</span><canvas class="sig" id="sig" aria-label="Area firma"></canvas><button class="link" data-act="sig-clear" style="align-self:flex-end;font-size:12px">Cancella firma</button></div>'}`;
     const mailBtn = `<button class="btn" data-act="ric-mail" ${c.email ? `title="Invia a ${esc(c.email)}"` : 'disabled title="Il cliente non ha un\'email in anagrafica"'}>${ic('mail')}Invia email</button>`;
     f = r.ric ? `<button class="btn" data-act="ric-print">${ic('print')}Stampa</button>${mailBtn}<button class="btn btn-primary" data-act="m-close">Chiudi</button>` : `<button class="btn" data-act="ric-print">${ic('print')}Stampa</button><span id="ric-mail-wrap" hidden>${mailBtn}</span><button class="btn" data-act="m-close">Più tardi</button><button class="btn btn-primary" data-act="m-save-ric">${ic('check')}Firma e salva</button>`;
   }
@@ -2467,15 +2475,16 @@ function act(el, ev){
       const n = S.rn, cv = n.tipo === 'Conto vendita';
       if (!cv && !n.clientId) { toast('Seleziona il cliente'); break; }
       if (!n.obj.marca || !n.obj.modello.trim()) { toast('Indica marca e modello dell\'oggetto'); break; }
+      if (n.obj.marca === 'Altra marca' && !n.obj.altraMarca.trim()) { toast('Scrivi quale marca'); break; }
       const pre = n.tipo === 'CPO' ? 'CPO' : cv ? 'VV' : 'B', num = String(++ripSeq).padStart(4, '0');
-      const r = {id:'r' + ripSeq, busta:`${pre}-2026-${num}`, tipo:n.tipo, clientId:cv ? 'vv' : n.clientId, boutique:S.boutique, by:S.operator, acc:nowISO(), obj:{...n.obj}, motivo:n.motivo, valore:cv ? n.cv.valore : n.valore, ritiro:n.ritiro, garanzia:n.garanzia || n.tipo === 'Garanzia', foto:n.photos.filter(Boolean).length, photos:n.photos.filter(Boolean), att:[...n.att], noteCliente:n.noteCliente, noteInterne:n.noteInterne, si:1, dates:{0:{date:nowISO(), by:S.operator}, 1:{date:nowISO(), by:S.operator}}, ric:false, et:false, resp:'', tecnico:'', ubic:'Cassaforte boutique', owner:'cliente', prev:{stato:'bozza', voci:[]}, log:[], cv:cv ? {...n.cv} : null, eco:['CPO','Conto vendita'].includes(n.tipo) ? {acquisto:cv ? n.cv.valore : '', revisione:'', certificazione:'', documenti:'', vendita:'', acquirente:''} : null};
+      const r = {id:'r' + ripSeq, busta:`${pre}-2026-${num}`, tipo:n.tipo, clientId:cv ? 'vv' : n.clientId, boutique:S.boutique, by:S.operator, acc:nowISO(), obj:{...n.obj, marca:n.obj.marca === 'Altra marca' ? n.obj.altraMarca.trim().toUpperCase() : n.obj.marca}, motivo:n.motivo, valore:cv ? n.cv.valore : n.valore, ritiro:n.ritiro, garanzia:n.garanzia || n.tipo === 'Garanzia', foto:n.photos.filter(Boolean).length, photos:n.photos.filter(Boolean), att:[...n.att], noteCliente:n.noteCliente, noteInterne:n.noteInterne, si:1, dates:{0:{date:nowISO(), by:S.operator}, 1:{date:nowISO(), by:S.operator}}, ric:false, et:false, resp:'', tecnico:'', ubic:'Cassaforte boutique', owner:'cliente', prev:{stato:'bozza', voci:[]}, log:[], cv:cv ? {...n.cv} : null, eco:['CPO','Conto vendita'].includes(n.tipo) ? {acquisto:cv ? n.cv.valore : '', revisione:'', certificazione:'', documenti:'', vendita:'', acquirente:''} : null};
       ripLog(r, `Busta ${r.tipo === 'Riparazione' ? '' : r.tipo + ' '}aperta in ${S.boutique}${n.photos.some(Boolean) ? ` con ${n.photos.filter(Boolean).length} foto` : ''}`, S.operator, false);
       if (n.prom) ripLog(r, `Promemoria${n.promD ? ' per il ' + fmtD(n.promD) : ''}: ${n.prom}`, S.operator, false);
       if (r.tipo === 'CPO' && C(r.clientId)) { C(r.clientId).fornitore = true; ripLog(r, 'Cliente segnato anche come Fornitore', S.operator, false); }
       repairs.push(r); S.rn = blankRn(); go('busta', r.id); toast('Busta aperta · documento di presa in carico inviato al gestionale');
       openModal({kind:'ricevuta', rid:r.id}); break; }
     case 'rip-bo': S.ripBO = !S.ripBO; S.rf.chip = 'aperte'; render(); toast(S.ripBO ? 'Vista amministrazione e backoffice' : 'Vista venditore'); break;
-    case 'rb-next': { const r = R(id); if (stato(r)[0] === 'Preventivo accettato' && !r.tecnico) { toast('Scegli prima il tecnico'); break; }
+    case 'rb-next': { const r = R(id); if (stato(r)[0] === 'Attesa lavorazione' && !r.esterna && !r.tecnico) { toast('Scegli prima il tecnico'); break; }
       if (stato(r)[0] === 'Preventivo casa madre') ripLog(r, `Preventivo della casa madre registrato: ${r.prevCM.voci.length} ${r.prevCM.voci.length === 1 ? 'voce' : 'voci'}, ${eur(cmTot(r))}`); advanceTo(r, r.si + 1); keepY(render); toast(r.closed ? 'Pratica chiusa' : `Stato: ${stato(r)[0]}`); break; }
     case 'rb-redo': { const r = R(id), w = wf(r), i = w.stati.findIndex(x => x[0] === (r.esterna ? 'Attesa lavorazione' : 'Lavorazione')); Object.keys(r.dates).forEach(k => { if (+k >= i) delete r.dates[k]; }); ripLog(r, `Controllo non superato: ${r.esterna ? 'torna alla casa madre' : 'torna in lavorazione'}`); advanceTo(r, i); keepY(render); toast('La busta torna in lavorazione'); break; }
     case 'rb-esterna': { const r = R(id); r.esterna = true; r.tecnico = 'Casa madre (esterno)'; r.est = '2026-09-24'; Object.keys(r.dates).forEach(k => { if (+k > 1) delete r.dates[k]; }); advanceTo(r, 2); r.ubic = 'Casa madre (riparazione esterna)'; ripLog(r, 'Affidato a laboratorio esterno o casa madre'); keepY(render); break; }
@@ -2758,16 +2767,18 @@ document.addEventListener('change', e => {
   if (t.dataset.cev !== undefined) { S.cev = t.value; render(); return; }
   if (t.id === 'cart-iva') { S.cart.naz = t.value; keepY(render); return; }
   if (t.dataset.of !== undefined) { S.of[t.dataset.of] = t.value; render(); return; }
+  if (t.dataset.rn === 'obj.marca') { S.rn.obj.marca = t.value; keepY(render); return; }
   if (t.classList.contains('rn-cam')) { const f = t.files[0]; if (f) S.rn.photos[+t.dataset.i] = URL.createObjectURL(f); keepY(render); return; }
   if (t.id === 'rn-att') { [...t.files].forEach(f => S.rn.att.push(f.name)); keepY(render); return; }
+  if (t.classList.contains('ric-up')) { const r = R(t.dataset.id), f = t.files[0]; if (f) { r.ric = true; r.ricFile = f.name; ripLog(r, `Ricevuta firmata su carta caricata: ${f.name}`, S.operator, false); closeModal(); render(); toast('Ricevuta firmata caricata'); } return; }
   if (t.classList.contains('rb-cm')) { const r = R(t.dataset.id), f = t.files[0]; if (f) { r.prevCM.file = f.name; ripLog(r, `Preventivo della casa madre allegato: ${f.name}`); } keepY(render); return; }
   if (t.classList.contains('rb-att')) { const r = R(t.dataset.id); r.att = r.att || []; [...t.files].forEach(f => r.att.push(f.name)); ripLog(r, `Documenti allegati: ${[...t.files].map(f => f.name).join(', ')}`); keepY(render); return; }
   if (t.dataset.rb !== undefined) { const r = R(t.dataset.id), k = t.dataset.rb;
     if (k.startsWith('eco.')) { r.eco[k.slice(4)] = t.value; return; }
     r[k] = t.value; if (['noteInterne','costoPrev'].includes(k)) return;
-    if (k === 'ddt') ripLog(r, `Documento di uscita verso la casa madre: ${t.value || '—'}`);
+    if (k === 'ddt') ripLog(r, `Documento di uscita verso ${r.tipo === 'CPO' ? 'la certificazione Rolex' : 'la casa madre'}: ${t.value || '—'}`);
     if (k === 'tecnico') ripLog(r, `Tecnico: ${t.value || 'nessuno'}`);
-    if (k === 'resp') ripLog(r, `Responsabile: ${t.value || 'da assegnare'}`);
+    if (k === 'resp') ripLog(r, `Referente: ${t.value || 'da assegnare'}`);
     if (k === 'ubic') ripLog(r, `Spostato: ${t.value}`);
     if (k === 'sett') { delete r.sett; const n = parseInt(t.value, 10); r.tempi = n > 0 ? {sett:n, dal:'2026-09-24', fase:faseN(r)} : null; ripLog(r, r.tempi ? `Tempistica: ${nSett(n)} per ${faseN(r).toLowerCase()} (scadenza ${fmtD(scad(r))})` : 'Tempistica rimossa', undefined, false); }
     keepY(render); return; }
