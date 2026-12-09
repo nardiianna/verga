@@ -1483,7 +1483,7 @@ function vCassa(){
       <div class="card-h">${ic('bag')}<h2>Ordine</h2><span class="sp"></span><span class="muted num">${cart.items.length} ${cart.items.length === 1 ? 'articolo' : 'articoli'}</span></div>
       ${cart.items.length ? cart.items.map(id => { const p = P(id); return `<div class="ritem"><span class="wm" style="color:var(--muted)">${ic(p.tipo === 'gioiello' ? 'gem' : 'watch')}</span><div class="grow"><b>${esc(p.brand)} ${esc(p.modello)}</b><div class="muted" style="font-size:12.5px"><span class="mono">${esc(p.ref)}</span> · seriale <span class="mono">${esc(p.seriale)}</span></div>${p.reservedFor && p.reservedFor !== cart.clientId ? `<div class="tag red" style="margin-top:6px">Riservato a ${esc(fullName(C(p.reservedFor)))}</div>` : ''}</div><label class="sc-col">Sconto lordo<input class="in num" data-sc="${id}" value="${esc(cart.sc[id] || '')}" inputmode="decimal" placeholder="€ 0" aria-label="Sconto lordo in euro">${scOf(id) ? `<span class="tag ok" style="height:22px">−${pctTxt(scOf(id), p.price)}</span>` : ''}</label><span class="p num">${scOf(id) ? `<s>${eur(p.price)}</s>${eur2(p.price - scOf(id))}` : eur(p.price)}</span><button class="btn btn-ghost btn-sm" data-act="rm-cart" data-id="${id}" aria-label="Rimuovi">${ic('trash')}</button></div>`; }).join('') : '<div class="empty">Scansiona una referenza o aggiungi un pre-acquisto del cliente.</div>'}
       <div class="tot">${sconti ? `<div class="muted"><span>Totale di listino</span><span class="num">${eur(lordo)}</span></div><div style="color:var(--ok)"><span>Sconti (lordi, IVA inclusa)</span><span class="num">−${eur2(sconti)} · ${pctTxt(sconti, lordo)}</span></div>` : ''}<div class="muted"><span>Imponibile</span><span class="num">${eur(tot / (1 + iva / 100))}</span></div><div class="muted" style="align-items:center"><span style="display:flex;align-items:center;gap:8px">IVA <select class="sel iva-sel" id="cart-iva" aria-label="Aliquota IVA per nazione">${IVA.map(([n, a]) => `<option value="${n}" ${cart.naz === n ? 'selected' : ''}>${n} · ${String(a).replace('.', ',')}%</option>`).join('')}</select></span><span class="num">${eur(tot - tot / (1 + iva / 100))}</span></div><div><span class="label" style="align-self:center">Totale</span><span class="big num">${eur2(tot)}</span></div></div>
-      ${c ? `<div style="padding:0 20px 12px;display:flex;flex-direction:column;gap:8px"><span class="label">Intestazione</span><div class="pay" style="padding:0;flex-wrap:wrap"><button class="${!azs[+cart.inv] ? 'on' : ''}" data-act="inv" data-v="persona">${esc(fullName(c))}</button>${azs.length ? azs.map((a, i) => `<button class="${cart.inv === String(i) ? 'on' : ''}" data-act="inv" data-v="${i}">${esc(a.rs)}${i === 0 && azs.length > 1 ? ' <small class="faint">· principale</small>' : ''}</button>`).join('') : '<button disabled title="Nessun dato di fatturazione in anagrafica">Società (non inserita)</button>'}</div></div>` : ''}
+      ${c ? `<div style="padding:0 20px 12px;display:flex;flex-direction:column;gap:8px"><span class="label">Intestazione</span><div class="pay" style="padding:0;flex-wrap:wrap"><button class="${cart.inv === 'persona' || (cart.inv !== 'fp' && !azs[+cart.inv]) ? 'on' : ''}" data-act="inv" data-v="persona">${esc(fullName(c))} <small class="faint">· scontrino</small></button><button class="${cart.inv === 'fp' ? 'on' : ''}" data-act="inv" data-v="fp">${esc(fullName(c))} <small class="faint">· fattura</small></button>${azs.length ? azs.map((a, i) => `<button class="${cart.inv === String(i) ? 'on' : ''}" data-act="inv" data-v="${i}">${esc(a.rs)}${i === 0 && azs.length > 1 ? ' <small class="faint">· principale</small>' : ''}</button>`).join('') : '<button disabled title="Nessun dato di fatturazione in anagrafica">Società (non inserita)</button>'}</div>${cart.inv === 'fp' && (!c.cf || !c.addresses?.length) ? `<div class="banner" style="margin:0">${ic('info')}<div class="grow"><p style="margin:0">Per la fattura al privato servono <b>codice fiscale e indirizzo</b>. <button class="link" data-go="cliente" data-id="${c.id}">Completa la scheda</button></p></div></div>` : ''}</div>` : ''}
       <div class="pay">${['Carta','Bonifico','Contanti','Finanziamento'].map(m => `<button class="${cart.pay === m ? 'on' : ''}" data-act="pay" data-v="${m}">${m}</button>`).join('')}</div>
       <div style="padding:0 20px 12px;display:flex;flex-direction:column;gap:8px"><span class="label">Pagamento</span><div class="pay" style="padding:0"><button class="${cart.acc === '' ? 'on' : ''}" data-act="paytype" data-v="saldo">Saldo completo</button><button class="${cart.acc !== '' ? 'on' : ''}" data-act="paytype" data-v="acconto">Acconto</button></div>
         ${cart.acc !== '' ? `<label class="field"><span>Importo dell'acconto</span><input class="in num" id="cart-acc" inputmode="decimal" value="${esc(cart.acc)}" placeholder="€"></label><span class="faint" style="font-size:12px">Il saldo si registra sullo stesso ordine quando il cliente torna.</span>` : ''}</div>
@@ -1689,7 +1689,7 @@ const RIP_TIPI = {
   'Riparazione':{d:'Preventivo, risposta del cliente e lavorazione', fasi:FASI_STD, stati:[['Accettazione',0,'v'],['Valutazione tecnica',1,'b'],['Redazione preventivo',1,'b'],['Invio preventivo',2,'c'],['Preventivo accettato',3,'b'],['Attesa lavorazione',3,'b'],['Lavorazione',3,'b'],['Controllo prodotto',3,'b'],['Chiusura riparazione',3,'b'],['Avviso ritiro',4,'v']]},
   'Garanzia':{d:'Come la riparazione, senza preventivo', fasi:['Accettazione','Valutazione','Lavorazione','Riconsegna'], stati:[['Accettazione',0,'v'],['Valutazione tecnica',1,'b'],['Lavorazione',2,'b'],['Chiusura riparazione',2,'b'],['Avviso ritiro',3,'v']]},
   'Cambio pila':{d:'Intervento rapido fatto in boutique', fasi:['Accettazione','Intervento','Riconsegna'], stati:[['Accettazione',0,'v'],['Esecuzione intervento',1,'v'],['Chiusura pratica',2,'v']]},
-  'CPO':{d:'Rolex Certified Pre-Owned: offerta, poi preparazione alla vendita', fasi:['Accettazione','Valutazione','Attesa cliente','Preparazione','In vendita'], stati:[['Accettazione CPO',0,'v'],['Valutazione tecnica',1,'b'],['Redazione offerta',1,'b'],['Comunicazione offerta',2,'c'],['Accettazione o rifiuto del cliente',2,'c'],['Revisione interna o esterna',3,'b'],['Certificazione Rolex',3,'b'],['Rientro certificazione',3,'b'],['Pubblicazione',4,'b'],['Pronto alla vendita',4,'b'],['Vendita finale',4,'b']]},
+  'CPO':{d:'Rolex Certified Pre-Owned: offerta, poi preparazione alla vendita', fasi:['Accettazione','Valutazione','Attesa cliente','Preparazione','In vendita'], stati:[['Accettazione CPO',0,'v'],['Valutazione tecnica',1,'b'],['Redazione offerta',1,'b'],['Comunicazione offerta',2,'c'],['Accettazione o rifiuto del cliente',2,'c'],['Attesa lavorazione',3,'b'],['Revisione interna o esterna',3,'b'],['Certificazione Rolex',3,'b'],['Rientro certificazione',3,'b'],['Pubblicazione',4,'b'],['Pronto alla vendita',4,'b'],['Vendita finale',4,'b']]},
   'Quotazione':{d:'Valutazione economica, senza vendita', fasi:['Accettazione','Valutazione','Riconsegna'], stati:[['Accettazione',0,'v'],['Valutazione tecnica',1,'b'],['Comunicazione quotazione',1,'b'],['Chiusura pratica',2,'v']]},
 };
 /* riparazione affidata a un laboratorio esterno o alla casa madre: la decide il backoffice dopo la valutazione */
@@ -1782,9 +1782,12 @@ const addDays = (s, n) => { const d = dt(s); d.setDate(d.getDate() + n); return 
 const tStart = r => { const i = wf(r).stati.findIndex(x => x[0] === (r.esterna ? 'Attesa lavorazione' : 'Preventivo accettato')); return i >= 0 && r.dates?.[i] ? r.dates[i].date.slice(0, 10) : ''; };
 const tStartLbl = r => tStart(r) ? (r.esterna ? 'conferma alla casa madre' : 'preventivo accettato') : 'inserimento';
 const tDal = r => tStart(r) || r.tempi?.dal || '';
-const scad = r => r.tempi?.sett ? addDays(tDal(r), r.tempi.sett * 7) : '';
+/* garanzia con lavorazione interna: la tempistica si indica in giorni, non in settimane */
+const inGg = r => r.tipo === 'Garanzia' && !r.esterna;
+const scad = r => r.tempi?.sett ? addDays(tDal(r), r.tempi.sett * (inGg(r) ? 1 : 7)) : '';
 const late = r => !r.closed && !inRic(r) && !!scad(r) && dday(scad(r)) < 0;
 const nSett = n => `${n} ${n === 1 ? 'settimana' : 'settimane'}`, nGg = n => `${n} ${n === 1 ? 'giorno' : 'giorni'}`;
+const tN = (r, n = r.tempi?.sett) => inGg(r) ? nGg(n) : nSett(n);
 const mancaTxt = r => { const n = dday(scad(r)); if (n < 0) return `In ritardo di ${nGg(-n)}`; if (n === 0) return 'Scade oggi'; const w = Math.floor(n / 7), d = n % 7; return 'Mancano ' + [w && nSett(w), d && nGg(d)].filter(Boolean).join(' e '); };
 const mancaShort = r => { const n = dday(scad(r)); if (n < 0) return `Ritardo ${-n} gg`; if (n === 0) return 'Scade oggi'; const w = Math.floor(n / 7), d = n % 7; return 'Mancano ' + [w && w + ' sett.', d && d + ' gg'].filter(Boolean).join(' e '); };
 const inStato = r => !r.closed && !!r.dates?.[r.si];
@@ -1815,7 +1818,7 @@ function boLight(r){
   if (stato(r)[2] === 'c') return {k:'wait', c:'amber', l:'Attesa cliente'};
   if (stato(r)[2] === 'v') return {k:'v', c:'blue', l:'In boutique'};
   if (late(r)) return {k:'late', c:'red', l:'In ritardo'};
-  if (stato(r)[0] === 'Attesa lavorazione' && !r.esterna && !r.tecnico) return {k:'nass', c:'red', l:'Da assegnare'};
+  if (stato(r)[0] === 'Attesa lavorazione' && !r.esterna && r.tipo !== 'CPO' && !r.tecnico) return {k:'nass', c:'red', l:'Da assegnare'};
   return r.tecnico ? {k:'work', c:'ok', l:'In corso'} : {k:'todo', c:'red', l:'Da gestire'};
 }
 const light = r => { const x = S.ripBO ? boLight(r) : ripLight(r); return `<span class="tag ${x.c}"><span class="dotl ${x.c}"></span>${x.l}</span>`; };
@@ -1836,7 +1839,7 @@ function vRip(){
   const kpis = bo ? [['Da gestire', cnt(ch('todo')), 'stati in mano al backoffice', true],['Accettati non assegnati', cnt(ch('nass')), 'da passare al tecnico'],['Laboratori esterni', cnt(ch('est')), 'fuori sede'],['In ritardo', cnt(late), 'oltre la tempistica indicata']]
     : [['Aperte', cnt(ch('aperte')), 'in tutte le boutique'],['Attesa cliente', cnt(ch('wait')), 'preventivi da confermare'],['Da fare in boutique', cnt(ch('ready')), 'riconsegne e cambi pila', true],['In ritardo', cnt(late), 'oltre la tempistica indicata']];
   const prevCell = r => `<td class="num" style="text-align:right">${r.prev?.voci?.length ? `${eur(r.prev.stato === 'accettato' ? prevTot(r, true) : prevTot(r))}<div class="faint" style="font-size:12px">${({bozza:'In bozza',inviato:'Inviato',accettato:'Accettato',rifiutato:'Rifiutato'})[r.prev.stato] || ''}${r.prev.stato === 'inviato' && prevSent(r) ? ` il ${fmtD(prevSent(r)).slice(0, 5)}` : ''}</div>${r.prev.stato === 'inviato' && prevSent(r) ? `<div style="font-size:12px;font-weight:600;color:${daysAgo(prevSent(r)) >= 3 ? 'var(--amber)' : 'var(--muted)'}">${daysAgo(prevSent(r)) <= 0 ? 'oggi' : nGg(daysAgo(prevSent(r))) + ' fa'}</div>` : ''}` : '<span class="faint">—</span>'}</td>`;
-  const consegna = r => `<td class="num" style="white-space:nowrap">${scad(r) ? `${r.tempi.sett} sett. <span class="faint" style="font-size:12px">dal ${fmtD(tDal(r)).slice(0, 5)}</span>${r.closed || inRic(r) ? '' : `<div style="font-size:12px;font-weight:600;color:${tempiCol(r)}">${mancaShort(r)}</div>`}` : '<span class="faint">—</span>'}</td>`;
+  const consegna = r => `<td class="num" style="white-space:nowrap">${scad(r) ? `${r.tempi.sett} ${inGg(r) ? 'gg' : 'sett.'} <span class="faint" style="font-size:12px">dal ${fmtD(tDal(r)).slice(0, 5)}</span>${r.closed || inRic(r) ? '' : `<div style="font-size:12px;font-weight:600;color:${tempiCol(r)}">${mancaShort(r)}</div>`}` : '<span class="faint">—</span>'}</td>`;
   return `
   <div class="page-h"><div><div class="label">${bo ? 'Amministrazione e backoffice' : 'Assistenza · tutte le boutique'}</div><h1>Riparazioni</h1></div><span class="sp"></span>${boBtn()}<button class="btn btn-primary" data-go="rip-new">${ic('plus')}Nuova accettazione</button></div>
   ${boBanner()}
@@ -1907,7 +1910,7 @@ function vRipNew(){
       <div class="fgrid">
         <label class="field"><span>Valore dichiarato (assicurazione)</span><input class="in num" inputmode="decimal" data-rn="valore" value="${esc(n.valore)}" placeholder="€"></label>
       </div>
-      <label class="check"><input type="checkbox" data-act="rn-garanzia" ${n.garanzia || n.tipo === 'Garanzia' ? 'checked' : ''}> In garanzia</label>
+      ${n.tipo === 'Quotazione' ? '' : `<label class="check"><input type="checkbox" data-act="rn-garanzia" ${n.garanzia || n.tipo === 'Garanzia' ? 'checked' : ''}> In garanzia</label>`}
     </div>
     <div class="fsec"><h3>${ic('camera')}Foto e allegati</h3>
       <div class="thumbs">${n.photos.map((p, i) => p ? `<span class="th"><img src="${p}" alt="Foto ${i + 1}"><button type="button" data-act="rn-ph-rm" data-i="${i}" aria-label="Rimuovi foto ${i + 1}">${ic('x')}</button></span>`
@@ -1996,7 +1999,7 @@ function sellerPanel(r){
     <div class="card-b stack" style="gap:12px">
       <p style="margin:0;font-size:15px"><b>${esc(f)}${STATO_MSG[stato(r)[0]] && stato(r)[0] !== f ? ' · ' + esc(stato(r)[0].toLowerCase()) : ''}.</b> ${STATO_MSG[stato(r)[0]]?.(r) || FASE_MSG[f] || ''}</p>
       ${inStato(r) ? `<p class="muted" style="margin:0">${ic('clock')} In questo stato da <b>${inStatoTxt(r)}</b> (dal ${fmtD(r.dates[r.si].date)}).</p>` : ''}
-      ${scad(r) ? `<div class="banner" style="margin:0">${ic('clock')}<div class="grow"><p><b style="color:${tempiCol(r)}">${mancaTxt(r)}</b> · tempistica di ${nSett(r.tempi.sett)} a partire dal ${fmtD(tDal(r))} (${tStartLbl(r)}) (scadenza ${fmtD(scad(r))})</p></div></div>` : '<p class="faint" style="margin:0">Tempistica non ancora indicata dall\'amministrazione.</p>'}
+      ${scad(r) ? `<div class="banner" style="margin:0">${ic('clock')}<div class="grow"><p><b style="color:${tempiCol(r)}">${mancaTxt(r)}</b> · tempistica di ${tN(r)} a partire dal ${fmtD(tDal(r))} (${tStartLbl(r)}) (scadenza ${fmtD(scad(r))})</p></div></div>` : '<p class="faint" style="margin:0">Tempistica non ancora indicata dall\'amministrazione.</p>'}
       ${wait && prevSent(r) ? `<p class="muted" style="margin:0">${r.tipo === 'CPO' ? 'Offerta' : 'Preventivo'}: ${sentLine(r)}.${daysAgo(prevSent(r)) >= 3 ? ' <b style="color:var(--amber)">Conviene sollecitare il cliente.</b>' : ''}</p>` : ''}
       ${wait ? `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-go="prev" data-id="${r.id}">${ic('arrow')}Vedi la proposta come il cliente</button><button class="btn" data-act="pv-resend" data-id="${r.id}">${ic('mail')}Invia un sollecito</button></div>` : ''}
       <p class="faint" style="margin:0;font-size:12px">Lo stato lo aggiorna l'amministrazione. Quando l'orologio torna in boutique ti arriva una notifica per l'avviso di ritiro.</p>
@@ -2007,10 +2010,11 @@ function riconsegna(r){
   const tot = r.esito === 'rifiutato' ? (r.costoPrev || 0) : r.prev?.stato === 'accettato' ? prevTot(r, true) : 0;
   return `<div class="card-b stack" style="gap:12px">
     ${r.esito === 'rifiutato' ? `<div class="banner">${ic('info')}<div class="grow"><p>${r.tipo === 'CPO' ? 'Offerta rifiutata' : 'Preventivo rifiutato'}: si restituisce l'orologio.${r.tipo === 'CPO' ? '' : ` Costo del solo preventivo: <b>${eur(r.costoPrev || 0)}</b>.`}</p></div></div>` : ''}
-    ${r.tipo === 'Quotazione' ? `<p class="muted" style="margin:0">Quotazione comunicata: ${r.prev?.voci?.length ? `<b>${eur(prevTot(r))}</b>` : '—'}. Riconsegna l'orologio al cliente.</p>` : ''}
-    <div class="fgrid"><label class="field"><span>Numero scontrino</span><input class="in mono" id="rb-sn" value="${esc(r.scontrino?.n || '')}" placeholder="Es. 0042-0815"></label><label class="field"><span>Totale scontrino</span><input class="in num" id="rb-st" value="${tot}" inputmode="decimal"></label></div>
+    ${r.tipo === 'Quotazione' ? `<p class="muted" style="margin:0">Quotazione comunicata: ${r.prev?.voci?.length ? `<b>${eur(prevTot(r))}</b>` : '—'}. Riconsegna l'orologio al cliente: <b>nessun documento di vendita</b>, al gestionale non passa nulla.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" data-act="rb-avviso" data-id="${r.id}">${ic('mail')}${r.avviso ? 'Invia di nuovo l\'avviso' : 'Invia avviso di ritiro'}</button><button class="btn btn-primary" data-act="rb-ritiro" data-id="${r.id}">${ic('check')}Registra il ritiro</button></div>
+    ${r.avviso ? '<p class="faint" style="margin:0;font-size:12px">Avviso di ritiro già inviato al cliente.</p>' : ''}` : `<div class="fgrid"><label class="field"><span>Numero scontrino</span><input class="in mono" id="rb-sn" value="${esc(r.scontrino?.n || '')}" placeholder="Es. 0042-0815"></label><label class="field"><span>Totale scontrino</span><input class="in num" id="rb-st" value="${tot}" inputmode="decimal"></label></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" data-act="rb-avviso" data-id="${r.id}">${ic('mail')}${r.avviso ? 'Invia di nuovo l\'avviso' : 'Invia avviso di ritiro con scontrino'}</button><button class="btn btn-primary" data-act="rb-ritiro" data-id="${r.id}">${ic('check')}Registra il ritiro</button></div>
-    ${r.avviso ? '<p class="faint" style="margin:0;font-size:12px">Avviso di ritiro già inviato al cliente.</p>' : ''}
+    ${r.avviso ? '<p class="faint" style="margin:0;font-size:12px">Avviso di ritiro già inviato al cliente.</p>' : ''}`}
   </div>`;
 }
 function consegnaCard(r){
@@ -2018,7 +2022,7 @@ function consegnaCard(r){
     <div class="card-h">${ic('calendar')}<h2>Date</h2></div>
     <div class="card-b"><dl class="kv">
       <dt>Accettazione</dt><dd class="num">${fmtDT(r.acc)}</dd>
-      <dt>Tempistica</dt><dd class="num">${scad(r) ? `${nSett(r.tempi.sett)} · scade ${fmtD(scad(r))}` : '—'}</dd>
+      <dt>Tempistica</dt><dd class="num">${scad(r) ? `${tN(r)} · scade ${fmtD(scad(r))}` : '—'}</dd>
       ${prevSent(r) ? `<dt>${r.tipo === 'CPO' ? 'Offerta inviata' : 'Preventivo inviato'}</dt><dd class="num">${fmtD(prevSent(r))}</dd>` : ''}
       <dt>Ritiro</dt><dd class="num">${fmtD(r.ritiroD)}</dd>
       ${r.scontrino ? `<dt>Scontrino</dt><dd class="num">${esc(r.scontrino.n)} · ${eur(r.scontrino.tot)}</dd>` : ''}
@@ -2056,12 +2060,17 @@ function boPanel(r){
   else if (n === 'Invio laboratorio esterno') body = `<p class="muted" style="margin:0">Spedisci l'orologio alla casa madre o al laboratorio esterno. Al passo successivo registri il preventivo che ti mandano.</p>
       <label class="field" style="max-width:320px"><span>Riferimento del documento di uscita (DDT emesso dal gestionale)</span><input class="in mono" data-rb="ddt" data-id="${r.id}" value="${esc(r.ddt || '')}" placeholder="Es. DDT 2026/0187"></label>${next()}`;
   else if (n === 'Preventivo casa madre') body = cmEditor(r);
-  else if (n === 'Certificazione Rolex') body = `<p class="muted" style="margin:0">L'orologio parte per la certificazione Rolex. Indica il documento di uscita, come per le riparazioni esterne.</p>
+  else if (n === 'Certificazione Rolex') body = `<p class="muted" style="margin:0">Revisione interna finita: l'orologio parte per la certificazione Rolex. Indica il documento di uscita, come per le riparazioni esterne.</p>
       <label class="field" style="max-width:320px"><span>Riferimento del documento di uscita (DDT emesso dal gestionale)</span><input class="in mono" data-rb="ddt" data-id="${r.id}" value="${esc(r.ddt || '')}" placeholder="Es. DDT 2026/0201"></label>${next()}`;
   else if (['Redazione preventivo','Redazione offerta','Comunicazione quotazione'].includes(n)) body = (r.esterna && r.prevCM?.voci?.length ? `<div class="banner info" style="margin:0">${ic('info')}<div class="grow"><p>Preventivo della casa madre: <b>${eur(cmTot(r))}</b> (costo interno${r.prevCM.file ? ', ' + esc(r.prevCM.file) : ''}). Le voci sono già copiate qui sotto: aggiorna descrizioni e prezzi per il cliente.${r.prev.voci.length ? ` Margine attuale: <b>${eur(prevTot(r) - cmTot(r))}</b>.` : ''}</p></div></div>` : '') + prevEditor(r);
   else if (n === 'Controllo prodotto') body = `<p class="muted" style="margin:0">L'orologio resta in controllo circa 5 giorni: funzionamento e precisione, impermeabilità, estetica di cassa e bracciale. ${r.dates?.[r.si] ? `In controllo dal <b>${fmtD(r.dates[r.si].date)}</b> (${inStatoTxt(r) === 'oggi' ? 'da oggi' : 'da ' + inStatoTxt(r)}).` : ''}</p>
       <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap"><button class="btn" data-act="rb-redo" data-id="${r.id}">${ic('wrench')}Problemi riscontrati: torna in lavorazione</button><button class="btn btn-primary" data-act="rb-next" data-id="${r.id}">${ic('arrow')}Controllo superato</button></div>`;
   else if (n === 'Preventivo accettato' && r.esterna) body = `<p class="muted" style="margin:0">Il cliente ha accettato ${eur(prevTot(r, true))}. Conferma la lavorazione alla casa madre.</p>${next('Confermato alla casa madre: attesa lavorazione')}`;
+  else if (n === 'Attesa lavorazione' && r.tipo === 'CPO') body = `<div class="field"><span>Dove si fa la revisione?</span><div class="seg">${[['interna','Interna · laboratorio Verga'],['esterna','Esterna · Rolex (revisione e certificazione)']].map(([k, l]) => `<button type="button" class="${r.rev === k ? 'on' : ''}" data-act="rb-rev" data-id="${r.id}" data-v="${k}">${l}</button>`).join('')}</div></div>
+      ${r.rev === 'esterna' ? `<p class="muted" style="margin:0">L'orologio va a Rolex, che fa revisione e certificazione: si saltano i passi di revisione interna e invio in certificazione.</p>
+      <label class="field" style="max-width:320px"><span>Riferimento del documento di uscita (DDT emesso dal gestionale)</span><input class="in mono" data-rb="ddt" data-id="${r.id}" value="${esc(r.ddt || '')}" placeholder="Es. DDT 2026/0201"></label>
+      <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary" data-act="rb-rev-est" data-id="${r.id}" ${r.ddt ? '' : 'disabled'}>${ic('truck')}Inviato a Rolex: passa a rientro certificazione</button></div>`
+      : r.rev === 'interna' ? `<p class="muted" style="margin:0">Revisione nel laboratorio Verga, poi l'invio in certificazione Rolex.</p>${next('Passa a revisione interna')}` : '<p class="faint" style="margin:0;font-size:12.5px">Scegli dove si fa la revisione per andare avanti.</p>'}`;
   else if (n === 'Attesa lavorazione' && r.esterna) body = `<p class="muted" style="margin:0">L'orologio è alla casa madre in attesa della lavorazione.</p>${next()}`;
   else if (n === 'Attesa lavorazione') body = `<p class="muted" style="margin:0">L'orologio è in coda al laboratorio. Scegli il tecnico che prende in carico la lavorazione.</p>
       <label class="field"><span>Tecnico che prende in carico</span><select class="sel" data-rb="tecnico" data-id="${r.id}">${opts(TECNICI.filter(t => t !== CASA_MADRE), r.tecnico === CASA_MADRE ? '' : r.tecnico, 'Scegli il tecnico')}</select></label>${next('Assegna: passa in lavorazione')}`;
@@ -2091,10 +2100,10 @@ const tempiSt = r => wf(r).stati.map(x => x[0]).find(x => TEMPI_ST.includes(x));
 /* garanzia affidata all'esterno: le settimane restano libere, si aggiornano in ogni stato della lavorazione esterna */
 const tempiLibero = r => r.tipo === 'Garanzia' && r.esterna;
 const tempiEdit = r => !r.closed && !r.reso && !inRic(r) && (tempiLibero(r) ? r.si >= 2 : stato(r)[0] === tempiSt(r));
-const tempiInfo = r => scad(r) ? `${nSett(r.tempi.sett)} dal ${fmtD(tDal(r))} (${tStartLbl(r)}) · scadenza ${fmtD(scad(r))}${r.closed ? '' : ` · <b style="color:${tempiCol(r)}">${mancaTxt(r)}</b>`}` : 'Settimane non inserite.';
+const tempiInfo = r => scad(r) ? `${tN(r)} dal ${fmtD(tDal(r))} (${tStartLbl(r)}) · scadenza ${fmtD(scad(r))}${r.closed ? '' : ` · <b style="color:${tempiCol(r)}">${mancaTxt(r)}</b>`}` : 'Settimane non inserite.';
 const tempiField = r => !tempiEdit(r) ? `<p class="faint" style="margin:0;font-size:12.5px;display:flex;gap:8px;align-items:center">${ic('clock')}<span>Tempistica: ${tempiInfo(r)}</span></p>` : `<div class="banner" style="margin:0;align-items:center">${ic('clock')}<div class="grow stack" style="gap:6px">
-    <label class="field" style="max-width:260px"><span><b>Tempistica: quante settimane servono?</b></span><input class="in num" type="number" min="0" max="52" data-rb="sett" data-id="${r.id}" value="${esc(r.tempi?.sett || '')}" placeholder="Es. 4"></label>
-    <p style="margin:0;font-size:12.5px">${scad(r) ? `${nSett(r.tempi.sett)} dal ${fmtD(tDal(r))} (${tStartLbl(r)}) · scadenza ${fmtD(scad(r))} · <b style="color:${tempiCol(r)}">${mancaTxt(r)}</b>` : `Le settimane partono ${r.esterna ? 'dalla conferma alla casa madre' : 'dall\'accettazione del preventivo'}.${tempiLibero(r) ? ' Garanzia esterna: il campo resta libero, aggiornalo quando la casa madre comunica i tempi.' : ''} Il venditore vedrà quante ne mancano e se la busta è in ritardo.`}</p></div></div>`;
+    <label class="field" style="max-width:260px"><span><b>Tempistica: quant${inGg(r) ? 'i giorni' : 'e settimane'} servono?</b></span><input class="in num" type="number" min="0" max="${inGg(r) ? 365 : 52}" data-rb="sett" data-id="${r.id}" value="${esc(r.tempi?.sett || '')}" placeholder="${inGg(r) ? 'Es. 10' : 'Es. 4'}"></label>
+    <p style="margin:0;font-size:12.5px">${scad(r) ? `${tN(r)} dal ${fmtD(tDal(r))} (${tStartLbl(r)}) · scadenza ${fmtD(scad(r))} · <b style="color:${tempiCol(r)}">${mancaTxt(r)}</b>` : `Le settimane partono ${r.esterna ? 'dalla conferma alla casa madre' : 'dall\'accettazione del preventivo'}.${tempiLibero(r) ? ' Garanzia esterna: il campo resta libero, aggiornalo quando la casa madre comunica i tempi.' : ''} Il venditore vedrà quante ne mancano e se la busta è in ritardo.`}</p></div></div>`;
 function prevEditor(r){
   const v = r.prev.voci, lbl = r.tipo === 'CPO' ? 'offerta' : r.tipo === 'Quotazione' ? 'quotazione' : 'preventivo';
   return `<div class="label">Voci ${lbl === 'offerta' ? 'dell\'offerta' : lbl === 'quotazione' ? 'della quotazione' : 'del preventivo'}${lbl === 'preventivo' ? ' · dal listino della casa madre o lavorazioni interne' : ''}</div>
@@ -2110,7 +2119,7 @@ function gestioneCard(r){
       <label class="field"><span>Referente della pratica</span><select class="sel" data-rb="resp" data-id="${r.id}">${opts(BACKOFFICE, r.resp, 'Da assegnare')}</select></label>
       <label class="field"><span>Tecnico assegnato</span><select class="sel" data-rb="tecnico" data-id="${r.id}">${opts(TECNICI, r.tecnico, 'Nessun tecnico')}</select></label>
       <label class="field"><span>Posizione fisica</span><select class="sel" data-rb="ubic" data-id="${r.id}">${opts(UBICAZIONI, r.ubic)}</select></label>
-      ${tempiEdit(r) ? `<label class="field"><span>Tempistica · settimane per ${esc(faseN(r).toLowerCase())}</span><input class="in num" type="number" min="0" max="52" data-rb="sett" data-id="${r.id}" value="${esc(r.tempi?.sett || '')}" placeholder="Es. 4"></label>` : '<div class="field"><span>Tempistica</span></div>'}
+      ${tempiEdit(r) ? `<label class="field"><span>Tempistica · ${inGg(r) ? 'giorni' : 'settimane'} per ${esc(faseN(r).toLowerCase())}</span><input class="in num" type="number" min="0" max="52" data-rb="sett" data-id="${r.id}" value="${esc(r.tempi?.sett || '')}" placeholder="Es. 4"></label>` : '<div class="field"><span>Tempistica</span></div>'}
       <p class="faint" style="margin:0;font-size:12.5px">${scad(r) || !tempiEdit(r) ? tempiInfo(r) + (tempiEdit(r) || scad(r) ? '' : ` Si inseriscono in “${esc(tempiSt(r) || '')}” e poi non si modificano più.`) : tempiLibero(r) ? 'Garanzia esterna: le settimane restano modificabili per tutta la lavorazione esterna.' : 'Inserisci le settimane adesso: dopo questo passo non si possono più cambiare. Il venditore vede quanto manca e se la busta è in ritardo.'}</p>
     </div>
   </section>`;
@@ -2463,7 +2472,7 @@ function act(el, ev){
     /* riparazioni */
     case 'rf-chip': S.rf.chip = v; render(); break;
     case 'rip-for': S.rn = blankRn(id); go('rip-new', null, {keepRn:true}); break;
-    case 'rn-tipo': S.rn.tipo = v; if (v === 'Cambio pila') S.rn.motivo = 'Cambio pila'; if (v === 'CPO') { S.rn.motivo = 'Valutazione CPO'; S.rn.obj.marca = 'Rolex'; } if (v === 'Quotazione') S.rn.motivo = 'Quotazione'; if (v === 'Garanzia') S.rn.garanzia = true; keepY(render); break;
+    case 'rn-tipo': S.rn.tipo = v; if (v === 'Cambio pila') S.rn.motivo = 'Cambio pila'; if (v === 'CPO') { S.rn.motivo = 'Valutazione CPO'; S.rn.obj.marca = 'Rolex'; } if (v === 'Quotazione') { S.rn.motivo = 'Quotazione'; S.rn.garanzia = false; } if (v === 'Garanzia') S.rn.garanzia = true; keepY(render); break;
     case 'rn-pick': S.rn.clientId = id; keepY(render); break;
     case 'rn-unpick': S.rn.clientId = null; keepY(render); break;
     case 'rn-motivo': S.rn.motivo = v; keepY(render); break;
@@ -2483,8 +2492,10 @@ function act(el, ev){
       if (r.tipo === 'CPO' && C(r.clientId)) { C(r.clientId).fornitore = true; ripLog(r, 'Cliente segnato anche come Fornitore', S.operator, false); }
       repairs.push(r); S.rn = blankRn(); go('busta', r.id); toast('Busta aperta · documento di presa in carico inviato al gestionale');
       openModal({kind:'ricevuta', rid:r.id}); break; }
+    case 'rb-rev': { const r = R(id); r.rev = v; ripLog(r, `Revisione ${v === 'esterna' ? 'esterna (Rolex)' : 'interna'}`); keepY(render); break; }
+    case 'rb-rev-est': { const r = R(id); if (!r.ddt) { toast('Indica il documento di uscita'); break; } advanceTo(r, wf(r).stati.findIndex(x => x[0] === 'Rientro certificazione')); r.ubic = 'Casa madre (riparazione esterna)'; ripLog(r, `Inviato a Rolex per revisione e certificazione · ${r.ddt}`); keepY(render); toast('Stato: Rientro certificazione'); break; }
     case 'rip-bo': S.ripBO = !S.ripBO; S.rf.chip = 'aperte'; render(); toast(S.ripBO ? 'Vista amministrazione e backoffice' : 'Vista venditore'); break;
-    case 'rb-next': { const r = R(id); if (stato(r)[0] === 'Attesa lavorazione' && !r.esterna && !r.tecnico) { toast('Scegli prima il tecnico'); break; }
+    case 'rb-next': { const r = R(id); if (stato(r)[0] === 'Attesa lavorazione' && !r.esterna && r.tipo !== 'CPO' && !r.tecnico) { toast('Scegli prima il tecnico'); break; }
       if (stato(r)[0] === 'Preventivo casa madre') ripLog(r, `Preventivo della casa madre registrato: ${r.prevCM.voci.length} ${r.prevCM.voci.length === 1 ? 'voce' : 'voci'}, ${eur(cmTot(r))}`); advanceTo(r, r.si + 1); keepY(render); toast(r.closed ? 'Pratica chiusa' : `Stato: ${stato(r)[0]}`); break; }
     case 'rb-redo': { const r = R(id), w = wf(r), i = w.stati.findIndex(x => x[0] === (r.esterna ? 'Attesa lavorazione' : 'Lavorazione')); Object.keys(r.dates).forEach(k => { if (+k >= i) delete r.dates[k]; }); ripLog(r, `Controllo non superato: ${r.esterna ? 'torna alla casa madre' : 'torna in lavorazione'}`); advanceTo(r, i); keepY(render); toast('La busta torna in lavorazione'); break; }
     case 'rb-esterna': { const r = R(id); r.esterna = true; r.tecnico = 'Casa madre (esterno)'; r.est = '2026-09-24'; Object.keys(r.dates).forEach(k => { if (+k > 1) delete r.dates[k]; }); advanceTo(r, 2); r.ubic = 'Casa madre (riparazione esterna)'; ripLog(r, 'Affidato a laboratorio esterno o casa madre'); keepY(render); break; }
@@ -2509,8 +2520,8 @@ function act(el, ev){
       if (r.tipo === 'CPO') { r.owner = 'verga'; ripLog(r, 'La busta passa a Verga: cambio intestatario', 'Sistema', false); advanceTo(r, r.si + 1, 'Sistema'); }
       S.pv = null; render(); window.scrollTo(0, 0); break; }
     case 'pv-c-refuse': ripRefuse(R(S.id), 'Cliente', 'Preventivo rifiutato online'); S.pv = null; render(); window.scrollTo(0, 0); break;
-    case 'rb-avviso': { const r = R(id), n = document.getElementById('rb-sn').value.trim(), t = parseFloat(document.getElementById('rb-st').value.replace(',', '.')) || 0; if (!n) { toast('Inserisci il numero dello scontrino'); break; } r.scontrino = {n, tot:t}; r.avviso = true; r.ubic = 'Pronto in boutique per il ritiro'; ripLog(r, `Avviso di ritiro inviato con scontrino ${n} (${eur(t)})`, S.operator, false); render(); toast('Mail di avviso ritiro inviata al cliente'); break; }
-    case 'rb-ritiro': { const r = R(id); if (!r.avviso) { toast('Prima invia l\'avviso di ritiro con lo scontrino'); break; } r.ritiroD = '2026-09-24'; r.closed = true; r.ubic = 'Riconsegnato al cliente'; ripLog(r, 'Orologio ritirato dal cliente: pratica chiusa', S.operator, false); render(); toast('Ritiro registrato · busta chiusa'); break; }
+    case 'rb-avviso': { const r = R(id); if (r.tipo === 'Quotazione') { r.avviso = true; ripLog(r, 'Avviso di ritiro inviato (quotazione, senza documento di vendita)', S.operator, false); keepY(render); toast('Avviso di ritiro inviato'); break; } const n = document.getElementById('rb-sn').value.trim(), t = parseFloat(document.getElementById('rb-st').value.replace(',', '.')) || 0; if (!n) { toast('Inserisci il numero dello scontrino'); break; } r.scontrino = {n, tot:t}; r.avviso = true; r.ubic = 'Pronto in boutique per il ritiro'; ripLog(r, `Avviso di ritiro inviato con scontrino ${n} (${eur(t)})`, S.operator, false); render(); toast('Mail di avviso ritiro inviata al cliente'); break; }
+    case 'rb-ritiro': { const r = R(id); if (!r.avviso) { toast(r.tipo === 'Quotazione' ? 'Prima invia l\'avviso di ritiro' : 'Prima invia l\'avviso di ritiro con lo scontrino'); break; } r.ritiroD = '2026-09-24'; r.closed = true; r.ubic = 'Riconsegnato al cliente'; ripLog(r, 'Orologio ritirato dal cliente: pratica chiusa', S.operator, false); render(); toast('Ritiro registrato · busta chiusa'); break; }
     case 'ric-print': window.print(); break;
     case 'ric-mail': { const r = R(M.rid), c = RC(r.clientId); ripLog(r, `Ricevuta inviata via email a ${c.email}`, S.operator, false); toast(`Ricevuta inviata a ${c.email}`); break; }
     case 'm-save-ric': { if (!document.getElementById('sig').dataset.signed) { toast('Serve la firma del cliente'); break; } const r = R(M.rid); r.ric = true; r.firma = sigData(); r.firmaAt = nowISO(); ripLog(r, 'Ricevuta firmata dal cliente', S.operator, false); closeModal(); render(); if (!r.et) openModal({kind:'etichette', rid:r.id}); break; }
@@ -2700,12 +2711,13 @@ function saveClient(id){
 }
 function checkout(){
   const c = C(S.cart.clientId); let total = 0; const righe = [];
+  if (S.cart.inv === 'fp' && (!c.cf || !c.addresses?.length)) { toast('Per la fattura al privato servono codice fiscale e indirizzo'); return; }
   S.cart.items.forEach(id => { const p = P(id), sc = scOf(id); total += p.price - sc; p.stato = 'venduto'; p.reservedFor = c.id;
     righe.push({n:`${p.brand} ${p.modello}`, ref:p.ref, list:p.price, sc});
     purchases.push({clientId:c.id, date:'2026-09-24', brand:p.brand, modello:p.modello, ref:p.ref, price:p.price - sc, ...(sc ? {listino:p.price, sconto:sc} : {}), boutique:S.boutique, seller:S.operator});
     pdas.filter(x => x.productId === id).forEach(x => x.stato = 'venduta'); });
   const promoted = c.tipo === 'Prospect'; if (promoted) c.tipo = 'Cliente';
-  const az = (c.aziende || [])[+S.cart.inv], inv = S.cart.inv !== 'persona' && az ? 'societa' : 'persona';
+  const fp = S.cart.inv === 'fp', az = fp ? {rs:fullName(c)} : (c.aziende || [])[+S.cart.inv], inv = S.cart.inv !== 'persona' && az ? 'societa' : 'persona';
   const acc = S.cart.acc === '' ? null : Math.min(total, parseFloat(String(S.cart.acc).replace(',', '.')) || 0);
   const ord = 'ORD-2026-' + String(412 + purchases.filter(p => (p.ord || '').startsWith('ORD-2026-04')).length).padStart(4, '0');
   purchases.filter(p => !p.ord).forEach(p => Object.assign(p, {ord, pay:S.cart.pay, doc:inv === 'societa' ? 'Fattura' : 'Documento commerciale', rs:az?.rs, docNo:inv === 'societa' ? 'FT 2026/01873' : 'DC 2026/04412', acc, naz:S.cart.naz}));
@@ -2780,7 +2792,7 @@ document.addEventListener('change', e => {
     if (k === 'tecnico') ripLog(r, `Tecnico: ${t.value || 'nessuno'}`);
     if (k === 'resp') ripLog(r, `Referente: ${t.value || 'da assegnare'}`);
     if (k === 'ubic') ripLog(r, `Spostato: ${t.value}`);
-    if (k === 'sett') { delete r.sett; const n = parseInt(t.value, 10); r.tempi = n > 0 ? {sett:n, dal:'2026-09-24', fase:faseN(r)} : null; ripLog(r, r.tempi ? `Tempistica: ${nSett(n)} per ${faseN(r).toLowerCase()} (scadenza ${fmtD(scad(r))})` : 'Tempistica rimossa', undefined, false); }
+    if (k === 'sett') { delete r.sett; const n = parseInt(t.value, 10); r.tempi = n > 0 ? {sett:n, dal:'2026-09-24', fase:faseN(r)} : null; ripLog(r, r.tempi ? `Tempistica: ${tN(r, n)} per ${faseN(r).toLowerCase()} (scadenza ${fmtD(scad(r))})` : 'Tempistica rimossa', undefined, false); }
     keepY(render); return; }
 });
 document.addEventListener('keydown', e => {
